@@ -1,0 +1,85 @@
+
+#include "binarysearchtree.h"
+
+template <typename Key, typename Value>
+BinarySearchTree<Key, Value>::BinarySearchTree() : count(0), root(nullptr) {
+}
+
+template <typename Key, typename Value>
+BinarySearchTree<Key, Value>::~BinarySearchTree() {
+    clear();
+}
+
+template <typename Key, typename Value>
+void BinarySearchTree<Key, Value>::clear() {
+    clear(root);
+    root = nullptr;
+    count = 0;
+}
+
+template <typename Key, typename Value>
+void BinarySearchTree<Key, Value>::clear(Node<Key, Value>* node) {
+    if (node) {
+        clear(node->left);
+        clear(node->right);
+        delete node;
+    };
+}
+
+
+template <typename Key, typename Value>
+void BinarySearchTree<Key, Value>::addNode(const Key& key, const Value& value) {
+    // this is done, you need to implement the private addNode method below
+    // then erase these comments and make a proper function comment block
+    Node<Key, Value>* newNode = new Node<Key, Value>(key, value);
+    root = addNode(root, &newNode);
+    count++;
+}
+
+
+template <typename Key, typename Value>
+Node<Key, Value>* BinarySearchTree<Key, Value>::addNode(Node<Key, Value>* node, Node<Key, Value>** newNode) {
+    // you need to implement this method
+    // the return below will only attach to the root
+    // you need to build a recursive method to find the correct
+    // location to add the new node
+    // however, you can use this as is to see how something is
+    // added to the tree at the root.
+
+    return *newNode;
+
+}
+
+template <typename Key, typename Value>
+bool BinarySearchTree<Key, Value>::getRootData(Key& key, Value& value) {
+    bool success = false;
+    if (root) {
+        key = root->key;
+        value = root->value;
+        success = true;
+    }
+    return success;
+}
+
+template <typename Key, typename Value>
+void BinarySearchTree<Key, Value>::inOrder() {
+    inOrder(root);
+}
+
+template <typename Key, typename Value>
+void BinarySearchTree<Key, Value>::inOrder(Node<Key, Value>* node) {
+    if (node) {
+        inOrder(node->left);
+        std::cout << node->key << ": " << node->value << std::endl;
+        inOrder(node->right);
+    }
+}
+
+
+
+// Explicit template instantiation for allowed types
+template class BinarySearchTree<int, std::string>;
+template class BinarySearchTree<char, int>;
+template class BinarySearchTree<float, std::string>;
+template class BinarySearchTree<std::string, std::string>;
+

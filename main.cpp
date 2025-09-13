@@ -1,0 +1,36 @@
+#include "main.h"
+
+int main() {
+    std::cout << "Binary Search Tree Assignment Start" << std::endl;
+
+    // make a binary search tree with int, string
+    BinarySearchTree<int, std::string> bst;
+
+    //add a node
+    // this only works because addNode hardcode to add the root
+    // you need to implement the recursive addNode method
+    // to build a whole tree
+    bst.addNode(5, "five");
+    // if you try to add another node as-is, it will not work
+    // until you implement the recursive addNode method
+
+
+    // process inorder
+    bst.inOrder();
+
+    // get root data
+    int key;
+    std::string value;
+    if (bst.getRootData(key, value)) {
+        std::cout << "Root data: " << key << ": " << value << std::endl;
+    } else {
+        std::cout << "No root data, tree is empty" << std::endl;
+    }
+
+    // clear the tree
+    bst.clear();
+
+
+    std::cout << "Binary Search Tree Assignment Done" << std::endl;
+    return 0;
+}
