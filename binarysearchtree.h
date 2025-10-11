@@ -23,6 +23,19 @@ public:
     bool getRootData(Key&, Value&);
     void inOrder();
 
+    bool isEmpty();
+    int getCount();
+    void displayTree(); // call all three traversals: inOrder, postOrder, preOrder. Prints tree height and count.
+
+    bool removeNode(const Key&);
+    bool getNode(const Key&, const Value&);
+    bool contains(const Key&);
+
+    int getHeight();
+
+    void preOrder();
+    void postOrder();
+
 
 private:
     int count;
@@ -31,6 +44,13 @@ private:
     void clear(Node<Key, Value>*);
     Node<Key, Value>* addNode(Node<Key, Value>*, Node<Key, Value>**);
     void inOrder(Node<Key, Value>*);
+
+    Node<Key, Value>* removeNode(Key&, Node<Key, Value>*);
+    bool getNode(Key&, const Value&, Node<Key, Value>*);
+    bool contains(const Key&, Node<Key, Value>*);
+    int getHeight(Node<Key, Value>*);
+    void preOrder(Node<Key, Value>*);
+    void postOrder(Node<Key, Value>*);
 
 };
 
