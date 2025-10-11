@@ -214,6 +214,34 @@ bool BinarySearchTree<Key, Value>::contains(const Key& key, Node<Key, Value>* no
     return result;
 }
 
+template <typename Key, typename Value>
+bool BinarySearchTree<Key, Value>::getNode(const Key& key, Value& value) {
+    bool found = false;
+    found = getNode(key, value, root);
+    return found;
+}
+
+template <typename Key, typename Value>
+bool BinarySearchTree<Key, Value>::getNode(const Key& key, Value& value, Node<Key, Value>* node) {
+    bool result = false;
+
+    if (node) {
+        if (key < node->key) {
+            result = getNode(key, value, node->left);
+        }
+        else if (node->key < key) {
+            result = getNode(key, value, node->right);
+        }
+        else {
+            // Match found — assign value by reference
+            value = node->value;
+            result = true;
+        }
+    }
+
+    return result;  // one return per function
+}
+
 
 // Explicit template instantiation for allowed types
 template class BinarySearchTree<int, std::string>;

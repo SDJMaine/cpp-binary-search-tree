@@ -10,6 +10,8 @@
 int main() {
     std::cout << "Binary Search Tree Assignment Start" << std::endl;
 
+    std::string testGet = "Empty";
+
     // make a binary search tree with int, string
     BinarySearchTree<int, std::string> bst;
 
@@ -33,6 +35,9 @@ int main() {
     bst.displayTree();
     std::cout << "contains 9: " << bst.contains(9) <<std::endl;
     std::cout << "contains 10: " << bst.contains(10) <<std::endl;
+    std::cout << "getNode 2: " << bst.getNode(2, testGet)<<std::endl;
+    std::cout << "getNode 2: " << bst.getNode(10, testGet)<<std::endl;
+    std::cout << "If getNode works, this should say the number two: " << testGet <<std::endl;
 
     // get root data
     int key;

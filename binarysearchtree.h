@@ -28,7 +28,7 @@ public:
     void displayTree();
 
     bool removeNode(const Key&);
-    bool getNode(const Key&, const Value&);
+    bool getNode(const Key&, Value&);
     bool contains(const Key&);
 
     int getHeight();
@@ -46,7 +46,7 @@ private:
     void inOrder(Node<Key, Value>*);
 
     Node<Key, Value>* removeNode(Key&, Node<Key, Value>*);
-    bool getNode(Key&, const Value&, Node<Key, Value>*);
+    bool getNode(const Key&, Value&, Node<Key, Value>*);
     bool contains(const Key&, Node<Key, Value>*);
     int getHeight(Node<Key, Value>*);
     void preOrder(Node<Key, Value>*);
