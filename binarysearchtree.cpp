@@ -146,6 +146,31 @@ int BinarySearchTree<Key, Value>::getCount() const {
     return count;
 }
 
+template <typename Key, typename Value>
+int BinarySearchTree<Key, Value>::getHeight() {
+    int height = getHeight(root);
+    return height;
+}
+
+template <typename Key, typename Value>
+int BinarySearchTree<Key, Value>::getHeight(Node<Key, Value>* node) {
+    int result = 0;
+
+    if (node) {
+        int leftHeight = getHeight(node->left);
+        int rightHeight = getHeight(node->right);
+
+        // Height = 1 + the larger of the two subtree heights
+        if (leftHeight > rightHeight) {
+            result = leftHeight + 1;
+        } else {
+            result = rightHeight + 1;
+        }
+    }
+
+    return result;  // single return
+}
+
 
 
 // Explicit template instantiation for allowed types

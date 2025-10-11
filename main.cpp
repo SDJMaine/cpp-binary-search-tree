@@ -19,30 +19,31 @@ int main() {
     // you need to implement the recursive addNode method
     // to build a whole tree
     bst.addNode(5, "five");
+    bst.addNode(3, "three");
     bst.addNode(4, "four");
+    bst.addNode(8, "eight");
     bst.addNode(6, "six");
     bst.addNode(5, "five");
-    // bst.addNode(8, "eight");
-    // bst.addNode(3, "three");
-    // bst.addNode(9, "nine");
-    // bst.addNode(2, "two");
+    bst.addNode(9, "nine");
+    bst.addNode(2, "two");
     // if you try to add another node as-is, it will not work
     // until you implement the recursive addNode method
 
     std::cout << "isEmpty: " << bst.isEmpty() <<std::endl;
     std::cout << "getCount: " << bst.getCount() <<std::endl;
+    std::cout << "getHeight: " << bst.getHeight() <<std::endl;
 
     // process preorder
     bst.preOrder();
     std::cout << "preOrder End" << std::endl;
 
     // process inorder
-    bst.inOrder();
-    std::cout << "inOrder End" << std::endl;
+    // bst.inOrder();
+    // std::cout << "inOrder End" << std::endl;
 
     // process postorder
-    bst.postOrder();
-    std::cout << "postOrder End" << std::endl;
+    // bst.postOrder();
+    // std::cout << "postOrder End" << std::endl;
 
     // get root data
     int key;
