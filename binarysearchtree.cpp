@@ -1,3 +1,9 @@
+/* *************************************************
+*  Name: Shayene Johnson
+*  Assignment: Assignment 5
+*  Purpose: Implementation for a
+*           generic binary search tree template
+************************************************* */
 
 #include "binarysearchtree.h"
 

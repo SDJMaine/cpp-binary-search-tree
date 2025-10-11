@@ -1,3 +1,10 @@
+/* *************************************************
+*  Name: Shayene Johnson
+*  Assignment: Assignment 5
+*  Purpose: Main program for testing a
+*           generic binary search tree template
+************************************************* */
+
 #include "main.h"
 
 int main() {

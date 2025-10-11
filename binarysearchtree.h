@@ -1,3 +1,10 @@
+/* *************************************************
+*  Name: Shayene Johnson
+*  Assignment: Assignment 5
+*  Purpose: Declaration file for
+*           binarysearchtree.cpp
+************************************************* */
+
 #ifndef BST_H
 #define BST_H
 
