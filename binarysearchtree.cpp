@@ -52,7 +52,28 @@ Node<Key, Value>* BinarySearchTree<Key, Value>::addNode(Node<Key, Value>* node, 
     // however, you can use this as is to see how something is
     // added to the tree at the root.
 
-    return *newNode;
+    Node<Key, Value>* result = node;
+
+    if (!node) {
+        result = *newNode;
+        *newNode = nullptr;
+    }
+    else if ((*newNode)->key < node->key) {
+        node->left = addNode(node->left, newNode);
+    }
+    else if (node->key < (*newNode)->key) {
+        node->right = addNode(node->right, newNode);
+    }
+    else {
+        // Duplicate key found
+        node->value = (*newNode)->value;
+        delete *newNode;
+        *newNode = nullptr;
+    }
+
+    return result;
+
+    // return *newNode;
 
 }
 

@@ -18,6 +18,8 @@ int main() {
     // you need to implement the recursive addNode method
     // to build a whole tree
     bst.addNode(5, "five");
+    bst.addNode(4, "four");
+    bst.addNode(6, "six");
     // if you try to add another node as-is, it will not work
     // until you implement the recursive addNode method
 
