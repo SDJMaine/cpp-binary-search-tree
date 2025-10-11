@@ -20,6 +20,7 @@ int main() {
     bst.addNode(5, "five");
     bst.addNode(4, "four");
     bst.addNode(6, "six");
+    bst.addNode(5, "five");
     // if you try to add another node as-is, it will not work
     // until you implement the recursive addNode method
 
@@ -30,6 +31,10 @@ int main() {
     // process inorder
     bst.inOrder();
     std::cout << "inOrder End" << std::endl;
+
+    // process postorder
+    bst.postOrder();
+    std::cout << "postOrder End" << std::endl;
 
     // get root data
     int key;

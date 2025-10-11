@@ -99,6 +99,11 @@ void BinarySearchTree<Key, Value>::preOrder() {
 }
 
 template <typename Key, typename Value>
+void BinarySearchTree<Key, Value>::postOrder() {
+    postOrder(root);
+}
+
+template <typename Key, typename Value>
 void BinarySearchTree<Key, Value>::inOrder(Node<Key, Value>* node) {
     if (node) {
         inOrder(node->left);
@@ -113,6 +118,15 @@ void BinarySearchTree<Key, Value>::preOrder(Node<Key, Value>* node) {
         std::cout << node->key << ": " << node->value << std::endl;
         preOrder(node->left);
         preOrder(node->right);
+    }
+}
+
+template <typename Key, typename Value>
+void BinarySearchTree<Key, Value>::postOrder(Node<Key, Value>* node) {
+    if (node) {
+        postOrder(node->left);
+        postOrder(node->right);
+        std::cout << node->key << ": " << node->value << std::endl;
     }
 }
 
