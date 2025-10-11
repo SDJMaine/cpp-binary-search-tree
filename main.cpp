@@ -23,9 +23,13 @@ int main() {
     // if you try to add another node as-is, it will not work
     // until you implement the recursive addNode method
 
+    // process preorder
+    bst.preOrder();
+    std::cout << "preOrder End" << std::endl;
 
     // process inorder
     bst.inOrder();
+    std::cout << "inOrder End" << std::endl;
 
     // get root data
     int key;
