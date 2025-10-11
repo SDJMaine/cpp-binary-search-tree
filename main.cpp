@@ -30,20 +30,7 @@ int main() {
     // until you implement the recursive addNode method
 
     std::cout << "isEmpty: " << bst.isEmpty() <<std::endl;
-    std::cout << "getCount: " << bst.getCount() <<std::endl;
-    std::cout << "getHeight: " << bst.getHeight() <<std::endl;
-
-    // process preorder
-    bst.preOrder();
-    std::cout << "preOrder End" << std::endl;
-
-    // process inorder
-    // bst.inOrder();
-    // std::cout << "inOrder End" << std::endl;
-
-    // process postorder
-    // bst.postOrder();
-    // std::cout << "postOrder End" << std::endl;
+    bst.displayTree();
 
     // get root data
     int key;

@@ -131,6 +131,23 @@ void BinarySearchTree<Key, Value>::postOrder(Node<Key, Value>* node) {
 }
 
 template <typename Key, typename Value>
+void BinarySearchTree<Key, Value>::displayTree() {
+    std::cout << "\n--- Binary Search Tree ---\n";
+
+    std::cout << "Inorder (Left → Root → Right): " << std::endl;
+    inOrder();
+
+    std::cout << "Preorder (Root → Left → Right): " << std::endl;
+    preOrder();
+
+    std::cout << "Postorder (Left → Right → Root): " << std::endl;
+    postOrder();
+
+    std::cout << "Node count: " << getCount() << std::endl;
+    std::cout << "Tree height: " << getHeight() << std::endl;
+}
+
+template <typename Key, typename Value>
 bool BinarySearchTree<Key, Value>::isEmpty() {
     bool empty = false;
 
@@ -170,6 +187,7 @@ int BinarySearchTree<Key, Value>::getHeight(Node<Key, Value>* node) {
 
     return result;  // single return
 }
+
 
 
 
