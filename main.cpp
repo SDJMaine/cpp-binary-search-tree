@@ -32,12 +32,17 @@ int main() {
     // until you implement the recursive addNode method
 
     std::cout << "isEmpty: " << bst.isEmpty() <<std::endl;
+    std::cout << "contains 3: " << bst.contains(3) <<std::endl;
     bst.displayTree();
-    std::cout << "contains 9: " << bst.contains(9) <<std::endl;
-    std::cout << "contains 10: " << bst.contains(10) <<std::endl;
-    std::cout << "getNode 2: " << bst.getNode(2, testGet)<<std::endl;
-    std::cout << "getNode 2: " << bst.getNode(10, testGet)<<std::endl;
-    std::cout << "If getNode works, this should say the number two: " << testGet <<std::endl;
+    // std::cout << "contains 9: " << bst.contains(9) <<std::endl;
+    // std::cout << "contains 10: " << bst.contains(10) <<std::endl;
+    // std::cout << "getNode 2: " << bst.getNode(2, testGet)<<std::endl;
+    // std::cout << "getNode 2: " << bst.getNode(10, testGet)<<std::endl;
+    // std::cout << "If getNode works, this should say the number two: " << testGet <<std::endl;
+    std::cout << "removeNode 3: " << bst.removeNode(3) <<std::endl;
+    std::cout << "removeNode 10: " << bst.removeNode(10) <<std::endl;
+    std::cout << "contains 3: " << bst.contains(3) <<std::endl;
+    bst.displayTree();
 
     // get root data
     int key;

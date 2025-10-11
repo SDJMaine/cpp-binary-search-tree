@@ -242,6 +242,78 @@ bool BinarySearchTree<Key, Value>::getNode(const Key& key, Value& value, Node<Ke
     return result;  // one return per function
 }
 
+template <typename Key, typename Value>
+bool BinarySearchTree<Key, Value>::removeNode(const Key& key) {
+    bool removed = false;
+    int before = count;
+
+    Key k = key;
+    root = removeNode(k, root);
+
+    if (count < before) {
+        removed = true;
+    }
+
+    return removed;
+}
+
+template <typename Key, typename Value>
+Node<Key, Value>* BinarySearchTree<Key, Value>::removeNode(Key& key, Node<Key, Value>* node) {
+    Node<Key, Value>* result = node;  // one-return style
+
+    if (node != nullptr) {
+        if (key < node->key) {
+            node->left  = removeNode(key, node->left);
+        }
+        else if (node->key < key) {
+            node->right = removeNode(key, node->right);
+        }
+        else {
+            // ==== Found the node to delete ====
+
+            // Case A: no left child
+            if (node->left == nullptr && node->right == nullptr) {
+                delete node;
+                result = nullptr;
+                count--;
+            }
+            // Case B: one child (right only)
+            else if (node->left == nullptr) {
+                Node<Key, Value>* child = node->right;
+                delete node;
+                result = child;
+                count--;
+            }
+            // Case B: one child (left only)
+            else if (node->right == nullptr) {
+                Node<Key, Value>* child = node->left;
+                delete node;
+                result = child;
+                count--;
+            }
+            // Case C: two children — replace with inorder successor
+            else {
+                // find min in right subtree
+                Node<Key, Value>* succ = node->right;
+                while (succ->left != nullptr) {
+                    succ = succ->left;
+                }
+
+                node->key   = succ->key;
+                node->value = succ->value;
+
+                Key succKey = succ->key;
+                node->right = removeNode(succKey, node->right);
+
+                result = node;
+                // NOTE: count is decremented in the recursive deletion that actually frees succ
+            }
+        }
+    }
+
+    return result;
+}
+
 
 // Explicit template instantiation for allowed types
 template class BinarySearchTree<int, std::string>;
