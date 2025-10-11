@@ -31,6 +31,8 @@ int main() {
 
     std::cout << "isEmpty: " << bst.isEmpty() <<std::endl;
     bst.displayTree();
+    std::cout << "contains 9: " << bst.contains(9) <<std::endl;
+    std::cout << "contains 10: " << bst.contains(10) <<std::endl;
 
     // get root data
     int key;

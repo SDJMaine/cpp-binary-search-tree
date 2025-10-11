@@ -188,7 +188,31 @@ int BinarySearchTree<Key, Value>::getHeight(Node<Key, Value>* node) {
     return result;  // single return
 }
 
+template <typename Key, typename Value>
+bool BinarySearchTree<Key, Value>::contains(const Key& key) {
+    bool found = false;
+    found = contains(key, root);
+    return found;
+}
 
+template <typename Key, typename Value>
+bool BinarySearchTree<Key, Value>::contains(const Key& key, Node<Key, Value>* node) {
+    bool result = false;
+
+    if (node) {
+        if (key < node->key) {
+            result = contains(key, node->left);
+        }
+        else if (node->key < key) {
+            result = contains(key, node->right);
+        }
+        else {
+            result = true;  // found match
+        }
+    }
+
+    return result;
+}
 
 
 // Explicit template instantiation for allowed types
