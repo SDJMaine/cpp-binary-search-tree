@@ -130,6 +130,17 @@ void BinarySearchTree<Key, Value>::postOrder(Node<Key, Value>* node) {
     }
 }
 
+template <typename Key, typename Value>
+bool BinarySearchTree<Key, Value>::isEmpty() {
+    bool empty = false;
+
+    if (root == nullptr) {
+        empty = true;
+    }
+
+    return empty;
+}
+
 
 
 // Explicit template instantiation for allowed types

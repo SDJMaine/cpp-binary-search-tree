@@ -13,6 +13,7 @@ int main() {
     // make a binary search tree with int, string
     BinarySearchTree<int, std::string> bst;
 
+    std::cout << "isEmpty: " << bst.isEmpty() <<std::endl;
     //add a node
     // this only works because addNode hardcode to add the root
     // you need to implement the recursive addNode method
@@ -23,6 +24,8 @@ int main() {
     bst.addNode(5, "five");
     // if you try to add another node as-is, it will not work
     // until you implement the recursive addNode method
+
+    std::cout << "isEmpty: " << bst.isEmpty() <<std::endl;
 
     // process preorder
     bst.preOrder();
