@@ -134,11 +134,16 @@ template <typename Key, typename Value>
 bool BinarySearchTree<Key, Value>::isEmpty() {
     bool empty = false;
 
-    if (root == nullptr) {
+    if (!root) {
         empty = true;
     }
 
     return empty;
+}
+
+template <typename Key, typename Value>
+int BinarySearchTree<Key, Value>::getCount() const {
+    return count;
 }
 
 

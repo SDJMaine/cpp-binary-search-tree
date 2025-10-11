@@ -24,7 +24,7 @@ public:
     void inOrder();
 
     bool isEmpty();
-    int getCount();
+    [[nodiscard]] int getCount() const;
     void displayTree(); // call all three traversals: inOrder, postOrder, preOrder. Prints tree height and count.
 
     bool removeNode(const Key&);

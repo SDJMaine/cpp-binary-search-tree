@@ -22,10 +22,15 @@ int main() {
     bst.addNode(4, "four");
     bst.addNode(6, "six");
     bst.addNode(5, "five");
+    // bst.addNode(8, "eight");
+    // bst.addNode(3, "three");
+    // bst.addNode(9, "nine");
+    // bst.addNode(2, "two");
     // if you try to add another node as-is, it will not work
     // until you implement the recursive addNode method
 
     std::cout << "isEmpty: " << bst.isEmpty() <<std::endl;
+    std::cout << "getCount: " << bst.getCount() <<std::endl;
 
     // process preorder
     bst.preOrder();
