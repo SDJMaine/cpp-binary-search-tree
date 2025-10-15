@@ -73,22 +73,22 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("add increases count") {
         INFO("subcase: add count");
-        insert(keysVec[0], val<Value>(VALUE_ONE));
-        insert(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
     }
 
     SUBCASE("duplicate add does not change count") {
         INFO("subcase: duplicate add count");
-        insert(keysVec[0], val<Value>(VALUE_ONE));
-        bst.addNode(keysVec[0], val<Value>(DUPLICATE_NEW_VAL));  // duplicate key
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_ONE], val<Value>(DUPLICATE_NEW_VAL));  // duplicate key
         CHECK(bst.getCount() == expected.size());
     }
 
     SUBCASE("remove existing and missing") {
         INFO("subcase: remove count");
-        insert(keysVec[0], val<Value>(VALUE_ONE));
-        CHECK(bst.removeNode(keysVec[0]) == true);
-        expected.erase(keysVec[0]);
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        CHECK(bst.removeNode(keysVec[KEY_ONE]) == true);
+        expected.erase(keysVec[KEY_ONE]);
         CHECK(bst.getCount() == expected.size());
 
         CHECK(bst.removeNode(missing_key<Key>()) == false);
@@ -97,8 +97,8 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("clear empties the tree") {
         INFO("subcase: clear tree count");
-        insert(keysVec[0], val<Value>(VALUE_ONE));
-        insert(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
         bst.clear();
         expected.clear();
         CHECK(bst.getCount() == 0);
@@ -183,44 +183,108 @@ TEST_CASE_TEMPLATE(
     SUBCASE("single insert makes key detectable") {
         INFO("subcase: single insert");
         std::vector<Key> keysVec = keys<Key>();
-        bst.addNode(keysVec[0], val<Value>(VALUE_ONE));
-        CHECK(bst.contains(keysVec[0]));           // now found
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        CHECK(bst.contains(keysVec[KEY_ONE]));           // now found
         CHECK_FALSE(bst.contains(missing_key<Key>())); // missing key still false
     }
 
     SUBCASE("multiple inserts add multiple detectable keys") {
         INFO("subcase: multiple inserts");
         std::vector<Key> keysVec = keys<Key>();
-        bst.addNode(keysVec[0], val<Value>(VALUE_ONE));
-        bst.addNode(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
-        bst.addNode(keysVec[VALUE_TWO], val<Value>(VALUE_THREE));
-        CHECK(bst.contains(keysVec[0]));
-        CHECK(bst.contains(keysVec[VALUE_ONE]));
-        CHECK(bst.contains(keysVec[VALUE_TWO]));
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        bst.addNode(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        CHECK(bst.contains(keysVec[KEY_ONE]));
+        CHECK(bst.contains(keysVec[KEY_TWO]));
+        CHECK(bst.contains(keysVec[KEY_THREE]));
         CHECK_FALSE(bst.contains(missing_key<Key>()));
     }
 
     SUBCASE("removeNode updates contains correctly") {
         INFO("subcase: removeNode");
         std::vector<Key> keysVec = keys<Key>();
-        bst.addNode(keysVec[0], val<Value>(VALUE_ONE));
-        bst.addNode(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
-        bst.addNode(keysVec[VALUE_TWO], val<Value>(VALUE_THREE));
-        bst.removeNode(keysVec[VALUE_ONE]);
-        CHECK_FALSE(bst.contains(keysVec[VALUE_ONE]));
-        CHECK(bst.contains(keysVec[0]));
-        CHECK(bst.contains(keysVec[VALUE_TWO]));
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        bst.addNode(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        bst.removeNode(keysVec[KEY_TWO]);
+        CHECK_FALSE(bst.contains(keysVec[KEY_TWO]));
+        CHECK(bst.contains(keysVec[KEY_ONE]));
+        CHECK(bst.contains(keysVec[KEY_THREE]));
     }
 
     SUBCASE("clear resets all keys") {
         INFO("subcase: clear tree");
         std::vector<Key> keysVec = keys<Key>();
-        bst.addNode(keysVec[0], val<Value>(VALUE_ONE));
-        bst.addNode(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
-        bst.addNode(keysVec[VALUE_TWO], val<Value>(VALUE_THREE));
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        bst.addNode(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
         bst.clear();
-        CHECK_FALSE(bst.contains(keysVec[0]));
-        CHECK_FALSE(bst.contains(keysVec[VALUE_ONE]));
-        CHECK_FALSE(bst.contains(keysVec[VALUE_TWO]));
+        CHECK_FALSE(bst.contains(keysVec[KEY_ONE]));
+        CHECK_FALSE(bst.contains(keysVec[KEY_TWO]));
+        CHECK_FALSE(bst.contains(keysVec[KEY_THREE]));
+    }
+}
+
+TEST_CASE("BST<int,string> getNode tests") {
+    BinarySearchTree<int, std::string> bst;
+    std::set<int> expected;
+    std::vector<int> keysVec = keys<int>();
+    std::string out;
+
+    INFO("BST<int,string> getNode tests");
+
+    SUBCASE("getNode returns false on empty tree") {
+        INFO("subcase: empty tree");
+        CHECK_FALSE(bst.getNode(keysVec[KEY_ONE], out));
+    }
+
+    SUBCASE("getNode retrieves correct value for single key") {
+        INFO("subcase: single insert");
+        bst.addNode(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<std::string>(VALUE_ONE));
+    }
+
+    SUBCASE("getNode returns false for missing key") {
+        INFO("subcase: missing key");
+        bst.addNode(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        CHECK_FALSE(bst.getNode(missing_key<int>(), out));
+    }
+
+    SUBCASE("getNode retrieves correct values for multiple keys") {
+        INFO("subcase: multiple keys");
+        bst.addNode(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_TWO], val<std::string>(VALUE_TWO));
+        bst.addNode(keysVec[KEY_THREE], val<std::string>(VALUE_THREE));
+
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<std::string>(VALUE_ONE));
+
+        CHECK(bst.getNode(keysVec[KEY_TWO], out));
+        CHECK(out == val<std::string>(VALUE_TWO));
+
+        CHECK(bst.getNode(keysVec[KEY_THREE], out));
+        CHECK(out == val<std::string>(VALUE_THREE));
+    }
+
+    SUBCASE("getNode updates out parameter correctly after multiple calls") {
+        INFO("subcase: sequential retrievals");
+        bst.addNode(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_TWO], val<std::string>(VALUE_TWO));
+
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<std::string>(VALUE_ONE));
+
+        CHECK(bst.getNode(keysVec[KEY_TWO], out));
+        CHECK(out == val<std::string>(VALUE_TWO));
+    }
+
+    SUBCASE("getNode returns latest value after duplicate insert") {
+        INFO("subcase: duplicate insert updates value");
+        bst.addNode(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_ONE], val<std::string>(VALUE_TWO)); // duplicate insert
+
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<std::string>(VALUE_TWO)); // value should update
     }
 }

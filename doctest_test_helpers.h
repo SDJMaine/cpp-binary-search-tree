@@ -9,6 +9,9 @@
 #define VALUE_ONE 1
 #define VALUE_TWO 2
 #define VALUE_THREE 3
+#define KEY_ONE 0
+#define KEY_TWO 1
+#define KEY_THREE 2
 #define NODE_HEAD_TEST_VAL 5
 #define NODE_HIGH_TEST_VAL 8
 #define DUPLICATE_NEW_VAL 99
