@@ -9,6 +9,8 @@
 #define VALUE_ONE 1
 #define VALUE_TWO 2
 #define VALUE_THREE 3
+#define NODE_HEAD_TEST_VAL 5
+#define NODE_HIGH_TEST_VAL 8
 #define DUPLICATE_NEW_VAL 99
 #define NOT_IN_TREE_VAL 999
 

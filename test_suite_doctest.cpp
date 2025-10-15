@@ -105,3 +105,57 @@ TEST_CASE_TEMPLATE(
     }
 
 }
+
+TEST_CASE("BST<int,string> contains tests") {
+    BinarySearchTree<int, std::string> bst;
+
+    INFO("BST<int,string> contains test");
+
+    // Empty tree should not contain anything
+    CHECK_FALSE(bst.contains(NODE_HEAD_TEST_VAL));
+    SUBCASE("empty tree contains nothing") {
+        INFO("subcase: empty tree");
+        CHECK_FALSE(bst.contains(NODE_HEAD_TEST_VAL));
+        CHECK_FALSE(bst.contains(NOT_IN_TREE_VAL));
+    }
+
+    SUBCASE("single insert makes key detectable") {
+        INFO("subcase: single insert");
+        bst.addNode(NODE_HEAD_TEST_VAL, "v1");
+        CHECK(bst.contains(NODE_HEAD_TEST_VAL));          // now found
+        CHECK_FALSE(bst.contains(NOT_IN_TREE_VAL));   // missing key still false
+    }
+
+    SUBCASE("multiple inserts add multiple detectable keys") {
+        INFO("subcase: multiple inserts");
+        bst.addNode(VALUE_THREE, "v2");
+        bst.addNode(NODE_HEAD_TEST_VAL, "v1");
+        bst.addNode(NODE_HIGH_TEST_VAL, "v3");
+        CHECK(bst.contains(VALUE_THREE));
+        CHECK(bst.contains(NODE_HEAD_TEST_VAL));
+        CHECK(bst.contains(NODE_HIGH_TEST_VAL));
+        CHECK_FALSE(bst.contains(NOT_IN_TREE_VAL));
+    }
+
+    SUBCASE("removeNode updates contains correctly") {
+        INFO("subcase: removeNode");
+        bst.addNode(VALUE_THREE, "v2");
+        bst.addNode(NODE_HEAD_TEST_VAL, "v1");
+        bst.addNode(NODE_HIGH_TEST_VAL, "v3");
+        bst.removeNode(VALUE_THREE);
+        CHECK_FALSE(bst.contains(VALUE_THREE));
+        CHECK(bst.contains(NODE_HEAD_TEST_VAL));
+        CHECK(bst.contains(NODE_HIGH_TEST_VAL));
+    }
+
+    SUBCASE("clear resets all keys") {
+        INFO("subcase: clear tree");
+        bst.addNode(VALUE_THREE, "v2");
+        bst.addNode(NODE_HEAD_TEST_VAL, "v1");
+        bst.addNode(NODE_HIGH_TEST_VAL, "v3");
+        bst.clear();
+        CHECK_FALSE(bst.contains(VALUE_THREE));
+        CHECK_FALSE(bst.contains(NODE_HEAD_TEST_VAL));
+        CHECK_FALSE(bst.contains(NODE_HIGH_TEST_VAL));
+    }
+}
