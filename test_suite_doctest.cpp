@@ -288,3 +288,77 @@ TEST_CASE("BST<int,string> getNode tests") {
         CHECK(out == val<std::string>(VALUE_TWO)); // value should update
     }
 }
+
+TEST_CASE_TEMPLATE(
+    "BST TEMPLATE getNode tests",
+    Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string>
+) {
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    BinarySearchTree<Key, Value> bst;
+    std::set<Key> expected;
+    std::vector<Key> keysVec = keys<Key>();
+    Value out;
+
+    INFO("BST TEMPLATE getNode tests");
+
+    SUBCASE("getNode returns false on empty tree") {
+        INFO("subcase: empty tree");
+        CHECK_FALSE(bst.getNode(keysVec[KEY_ONE], out));
+    }
+
+    SUBCASE("getNode retrieves correct value for single key") {
+        INFO("subcase: single insert");
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<Value>(VALUE_ONE));
+    }
+
+    SUBCASE("getNode returns false for missing key") {
+        INFO("subcase: missing key");
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        CHECK_FALSE(bst.getNode(missing_key<Key>(), out));
+    }
+
+    SUBCASE("getNode retrieves correct values for multiple keys") {
+        INFO("subcase: multiple keys");
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        bst.addNode(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<Value>(VALUE_ONE));
+
+        CHECK(bst.getNode(keysVec[KEY_TWO], out));
+        CHECK(out == val<Value>(VALUE_TWO));
+
+        CHECK(bst.getNode(keysVec[KEY_THREE], out));
+        CHECK(out == val<Value>(VALUE_THREE));
+    }
+
+    SUBCASE("getNode updates out parameter correctly after multiple calls") {
+        INFO("subcase: sequential retrievals");
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<Value>(VALUE_ONE));
+
+        CHECK(bst.getNode(keysVec[KEY_TWO], out));
+        CHECK(out == val<Value>(VALUE_TWO));
+    }
+
+    SUBCASE("getNode returns latest value after duplicate insert") {
+        INFO("subcase: duplicate insert updates value");
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_TWO)); // duplicate insert
+
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<Value>(VALUE_TWO)); // value should update
+    }
+}
