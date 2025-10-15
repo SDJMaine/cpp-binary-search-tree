@@ -36,4 +36,13 @@ TEST_CASE("BST<int,string> getCount") {
         CHECK(bst.removeNode(NOT_IN_TREE_VAL) == false);
         CHECK(bst.getCount() == expected.size());
     }
+
+    SUBCASE("clear empties the tree") {
+        INFO("subcase: clear tree count");
+        insert(key[0], "v1");
+        insert(key[1], "v2");
+        bst.clear();
+        expected.clear();
+        CHECK(bst.getCount() == 0);
+    }
 }
