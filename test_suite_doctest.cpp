@@ -11,7 +11,7 @@ TEST_CASE("BST<int,string> getCount") {
     auto insert = [&](int k, const std::string& v){
         bst.addNode(k, v);
         expected.insert(k);
-        CHECK(bst.getCount() == static_cast<int>(expected.size()));
+        CHECK(bst.getCount() == expected.size());
     };
 
     SUBCASE("add increase count") {

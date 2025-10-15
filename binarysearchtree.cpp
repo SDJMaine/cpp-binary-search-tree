@@ -39,7 +39,6 @@ void BinarySearchTree<Key, Value>::addNode(const Key& key, const Value& value) {
     // then erase these comments and make a proper function comment block
     Node<Key, Value>* newNode = new Node<Key, Value>(key, value);
     root = addNode(root, &newNode);
-    count++;
 }
 
 
@@ -57,6 +56,7 @@ Node<Key, Value>* BinarySearchTree<Key, Value>::addNode(Node<Key, Value>* node, 
     if (!node) {
         result = *newNode;
         *newNode = nullptr;
+        count++;
     }
     else if ((*newNode)->key < node->key) {
         node->left = addNode(node->left, newNode);
