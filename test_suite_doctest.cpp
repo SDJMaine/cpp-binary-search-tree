@@ -1,7 +1,22 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
-#include "doctest.h"
 
-TEST_CASE("doctest is working") {
-    int a = 2 + 2;
-    CHECK(a == 4);
+#include "doctest_test_helpers.h"
+
+// 1) Single-type test (int,string)
+TEST_CASE("BST<int,string> getCount") {
+    BinarySearchTree<int,std::string> bst;
+    std::set<int> expected;
+    std::vector<int> key = keys<int>();
+
+    auto insert = [&](int k, const std::string& v){
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == static_cast<int>(expected.size()));
+    };
+
+    SUBCASE("add increase count") {
+        INFO("subcase: add count");
+        insert(key[0], "v1");
+        insert(key[1], "v2");
+    }
 }
