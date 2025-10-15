@@ -2,7 +2,7 @@
 
 #include "doctest_test_helpers.h"
 
-// 1) Single-type test (int,string)
+// VALUE_ONE Single-type test (int,string)
 TEST_CASE("BST<int,string> getCount tests") {
     BinarySearchTree<int,std::string> bst;
     std::set<int> expected;
@@ -157,5 +157,70 @@ TEST_CASE("BST<int,string> contains tests") {
         CHECK_FALSE(bst.contains(VALUE_THREE));
         CHECK_FALSE(bst.contains(NODE_HEAD_TEST_VAL));
         CHECK_FALSE(bst.contains(NODE_HIGH_TEST_VAL));
+    }
+}
+
+TEST_CASE_TEMPLATE(
+    "BST TEMPLATE contains tests", Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string> ) {
+    
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    INFO("BST TEMPLATE contains test");
+
+    BinarySearchTree<Key, Value> bst;
+
+    SUBCASE("empty tree contains nothing") {
+        INFO("subcase: empty tree");
+        CHECK_FALSE(bst.contains(keys<Key>()[0]));
+        CHECK_FALSE(bst.contains(missing_key<Key>()));
+    }
+
+    SUBCASE("single insert makes key detectable") {
+        INFO("subcase: single insert");
+        std::vector<Key> keysVec = keys<Key>();
+        bst.addNode(keysVec[0], val<Value>(VALUE_ONE));
+        CHECK(bst.contains(keysVec[0]));           // now found
+        CHECK_FALSE(bst.contains(missing_key<Key>())); // missing key still false
+    }
+
+    SUBCASE("multiple inserts add multiple detectable keys") {
+        INFO("subcase: multiple inserts");
+        std::vector<Key> keysVec = keys<Key>();
+        bst.addNode(keysVec[0], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
+        bst.addNode(keysVec[VALUE_TWO], val<Value>(VALUE_THREE));
+        CHECK(bst.contains(keysVec[0]));
+        CHECK(bst.contains(keysVec[VALUE_ONE]));
+        CHECK(bst.contains(keysVec[VALUE_TWO]));
+        CHECK_FALSE(bst.contains(missing_key<Key>()));
+    }
+
+    SUBCASE("removeNode updates contains correctly") {
+        INFO("subcase: removeNode");
+        std::vector<Key> keysVec = keys<Key>();
+        bst.addNode(keysVec[0], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
+        bst.addNode(keysVec[VALUE_TWO], val<Value>(VALUE_THREE));
+        bst.removeNode(keysVec[VALUE_ONE]);
+        CHECK_FALSE(bst.contains(keysVec[VALUE_ONE]));
+        CHECK(bst.contains(keysVec[0]));
+        CHECK(bst.contains(keysVec[VALUE_TWO]));
+    }
+
+    SUBCASE("clear resets all keys") {
+        INFO("subcase: clear tree");
+        std::vector<Key> keysVec = keys<Key>();
+        bst.addNode(keysVec[0], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
+        bst.addNode(keysVec[VALUE_TWO], val<Value>(VALUE_THREE));
+        bst.clear();
+        CHECK_FALSE(bst.contains(keysVec[0]));
+        CHECK_FALSE(bst.contains(keysVec[VALUE_ONE]));
+        CHECK_FALSE(bst.contains(keysVec[VALUE_TWO]));
     }
 }
