@@ -11,3 +11,6 @@
 !binarysearchtree.cpp
 !binarysearchtree.h
 !node.h
+!test_suite_doctest.cpp
+!doctest.h
+!doctest_test_helpers.h
