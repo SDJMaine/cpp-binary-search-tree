@@ -77,4 +77,31 @@ TEST_CASE_TEMPLATE(
         insert(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
     }
 
+    SUBCASE("duplicate add does not change count") {
+        INFO("subcase: duplicate add count");
+        insert(keysVec[0], val<Value>(VALUE_ONE));
+        bst.addNode(keysVec[0], val<Value>(DUPLICATE_NEW_VAL));  // duplicate key
+        CHECK(bst.getCount() == expected.size());
+    }
+
+    SUBCASE("remove existing and missing") {
+        INFO("subcase: remove count");
+        insert(keysVec[0], val<Value>(VALUE_ONE));
+        CHECK(bst.removeNode(keysVec[0]) == true);
+        expected.erase(keysVec[0]);
+        CHECK(bst.getCount() == expected.size());
+
+        CHECK(bst.removeNode(missing_key<Key>()) == false);
+        CHECK(bst.getCount() == expected.size());
+    }
+
+    SUBCASE("clear empties the tree") {
+        INFO("subcase: clear tree count");
+        insert(keysVec[0], val<Value>(VALUE_ONE));
+        insert(keysVec[VALUE_ONE], val<Value>(VALUE_TWO));
+        bst.clear();
+        expected.clear();
+        CHECK(bst.getCount() == 0);
+    }
+
 }
