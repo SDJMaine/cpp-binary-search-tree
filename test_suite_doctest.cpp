@@ -19,4 +19,11 @@ TEST_CASE("BST<int,string> getCount") {
         insert(key[0], "v1");
         insert(key[1], "v2");
     }
+
+    SUBCASE("duplicate add does not change count") {
+        INFO("subcase: duplicate add count");
+        insert(key[0], "v1");
+        bst.addNode(key[0], "vNEW");
+        CHECK(bst.getCount() == expected.size());
+    }
 }
