@@ -26,4 +26,14 @@ TEST_CASE("BST<int,string> getCount") {
         bst.addNode(key[0], "vNEW");
         CHECK(bst.getCount() == expected.size());
     }
+
+    SUBCASE("remove existing and missing") {
+        INFO("subcase: remove count");
+        insert(key[0], "v1");
+        CHECK(bst.removeNode(key[0]) == true);
+        expected.erase(key[0]);
+        CHECK(bst.getCount() == expected.size());
+        CHECK(bst.removeNode(NOT_IN_TREE_VAL) == false);
+        CHECK(bst.getCount() == expected.size());
+    }
 }
