@@ -395,4 +395,66 @@ TEST_CASE("BST<int,string> removeNode test") {
         CHECK(bst.contains(keysVec[KEY_TWO]));
     }
 
+     SUBCASE("removing a node with one child promotes that child") {
+        INFO("subcase: remove one-child node");
+        insert(keysVec[KEY_TWO],  val<std::string>(VALUE_ONE));   // root
+        insert(keysVec[KEY_THREE],val<std::string>(VALUE_TWO));   // right child
+
+        CHECK(bst.removeNode(keysVec[KEY_TWO]) == true);          // remove node w/ one child
+        expected.erase(keysVec[KEY_TWO]);
+        CHECK(bst.getCount() == expected.size());
+        CHECK_FALSE(bst.contains(keysVec[KEY_TWO]));
+        CHECK(bst.contains(keysVec[KEY_THREE]));
+    }
+
+    SUBCASE("removing a node with two children that is the root") {
+        INFO("subcase: remove two-children root");
+        insert(keysVec[KEY_THREE],val<std::string>(VALUE_ONE));   // root
+        insert(keysVec[KEY_TWO],  val<std::string>(VALUE_TWO));   // left
+        insert(keysVec[KEY_ONE],  val<std::string>(VALUE_THREE)); // right
+
+        CHECK(bst.removeNode(keysVec[KEY_THREE]) == true);        // remove root (two children)
+        expected.erase(keysVec[KEY_THREE]);
+        CHECK(bst.getCount() == expected.size());
+        CHECK_FALSE(bst.contains(keysVec[KEY_THREE]));
+        CHECK(bst.contains(keysVec[KEY_TWO]));
+        CHECK(bst.contains(keysVec[KEY_ONE]));
+    }
+
+    SUBCASE("removing a node with two children that is NOT the root") {
+        INFO("subcase: remove internal two-children node");
+        // Build tree where middle node (e.g., 6) has both left and right children
+        insert(8,  val<std::string>(VALUE_ONE));   // root
+        insert(5,  val<std::string>(VALUE_TWO));   // left child of root
+        insert(6,  val<std::string>(VALUE_THREE)); // right child of 5
+        insert(4,  val<std::string>(VALUE_ONE));   // left child of 5
+
+        CHECK(bst.removeNode(5) == true);          // 5 has two children (4,6)
+        expected.erase(5);
+        CHECK(bst.getCount() == expected.size());
+        CHECK_FALSE(bst.contains(5));
+        CHECK(bst.contains(4));
+        CHECK(bst.contains(6));
+        CHECK(bst.contains(8));
+    }
+
+    SUBCASE("removing a missing key returns false and leaves count unchanged") {
+        INFO("subcase: remove missing key");
+        insert(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        auto before = bst.getCount();
+        CHECK_FALSE(bst.removeNode(missing_key<int>()));
+        CHECK(bst.getCount() == before);
+    }
+
+    SUBCASE("removing the same key twice: first true, then false") {
+        INFO("subcase: remove same key twice");
+        insert(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        CHECK(bst.removeNode(keysVec[KEY_ONE]) == true);
+        expected.erase(keysVec[KEY_ONE]);
+        CHECK(bst.getCount() == expected.size());
+
+        CHECK(bst.removeNode(keysVec[KEY_ONE]) == false);         // already gone
+        CHECK(bst.getCount() == expected.size());
+    }
+
 }
