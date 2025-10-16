@@ -362,3 +362,37 @@ TEST_CASE_TEMPLATE(
         CHECK(out == val<Value>(VALUE_TWO)); // value should update
     }
 }
+
+TEST_CASE("BST<int,string> removeNode test") {
+    BinarySearchTree<int, std::string> bst;
+    std::set<int> expected;
+    std::vector<int> keysVec = keys<int>();
+
+    auto insert = [&](int k, const std::string& v){
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == expected.size());
+    };
+
+    INFO("BST<int,string> removeNode tests");
+
+    SUBCASE("returns false on empty tree") {
+        INFO("subcase: empty tree remove");
+        CHECK_FALSE(bst.removeNode(keysVec[KEY_ONE]));
+    }
+
+    SUBCASE("removing a leaf returns true and updates state") {
+        INFO("subcase: remove leaf");
+        insert(keysVec[KEY_ONE],  val<std::string>(VALUE_ONE));   // root
+        insert(keysVec[KEY_TWO],  val<std::string>(VALUE_TWO));   // left
+        insert(keysVec[KEY_THREE],val<std::string>(VALUE_THREE)); // leaf under left
+
+        CHECK(bst.removeNode(keysVec[KEY_THREE]) == true);
+        expected.erase(keysVec[KEY_THREE]);
+        CHECK(bst.getCount() == expected.size());
+        CHECK_FALSE(bst.contains(keysVec[KEY_THREE]));
+        CHECK(bst.contains(keysVec[KEY_ONE]));
+        CHECK(bst.contains(keysVec[KEY_TWO]));
+    }
+
+}
