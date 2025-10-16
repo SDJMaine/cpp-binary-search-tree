@@ -624,3 +624,69 @@ TEST_CASE("BST<int,string> clear() tests") {
         CHECK(bst.contains(keysVec[KEY_THREE]));
     }
 }
+
+TEST_CASE_TEMPLATE(
+    "BST clear() behavior", Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string>
+) {
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    BinarySearchTree<Key, Value> bst;
+    std::set<Key> expected;
+    std::vector<Key> keysVec = keys<Key>();
+
+    INFO("BST clear() tests (templated)");
+
+    auto insert = [&](const Key& k, const Value& v) {
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == expected.size());
+    };
+
+    SUBCASE("clearing an empty tree leaves it unchanged") {
+        INFO("subcase: clear on empty tree");
+        CHECK(bst.isEmpty());
+        bst.clear();
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+    }
+
+    SUBCASE("clear removes all nodes and resets count") {
+        INFO("subcase: clear populated tree");
+        insert(keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO],   val<Value>(VALUE_TWO));
+        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+
+        CHECK_FALSE(bst.isEmpty());
+        CHECK(bst.getCount() == expected.size());
+
+        bst.clear();
+        expected.clear();
+
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+        CHECK(expected.empty());
+    }
+
+    SUBCASE("clear followed by reuse works correctly") {
+        INFO("subcase: clear then reuse");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+
+        bst.clear();
+        expected.clear();
+
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+
+        // Ensure BST accepts new inserts after clear
+        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        CHECK_FALSE(bst.isEmpty());
+        CHECK(bst.getCount() == expected.size());
+        CHECK(bst.contains(keysVec[KEY_THREE]));
+    }
+}
