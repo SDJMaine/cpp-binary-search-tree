@@ -458,3 +458,113 @@ TEST_CASE("BST<int,string> removeNode test") {
     }
 
 }
+
+TEST_CASE_TEMPLATE(
+    "BST removeNode behavior",
+    Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string>
+) {
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    BinarySearchTree<Key, Value> bst;
+    std::set<Key> expected;
+    std::vector<Key> keysVec = keys<Key>();
+
+    auto insert = [&](Key k, const Value& v){
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == expected.size());
+    };
+
+    INFO("BST removeNode tests (templated)");
+
+    SUBCASE("returns false on empty tree") {
+        INFO("subcase: empty tree remove");
+        CHECK_FALSE(bst.removeNode(keysVec[KEY_ONE]));
+    }
+
+    SUBCASE("removing a leaf returns true and updates state") {
+        INFO("subcase: remove leaf");
+        // Build a shape where the third inserted key is a leaf.
+        insert(keysVec[KEY_ONE],  val<Value>(VALUE_ONE));    // root
+        insert(keysVec[KEY_TWO],  val<Value>(VALUE_TWO));    // goes left or right
+        insert(keysVec[KEY_THREE],val<Value>(VALUE_THREE));  // becomes a leaf under previous
+
+        CHECK(bst.removeNode(keysVec[KEY_THREE]) == true);
+        expected.erase(keysVec[KEY_THREE]);
+        CHECK(bst.getCount() == expected.size());
+        CHECK_FALSE(bst.contains(keysVec[KEY_THREE]));
+        CHECK(bst.contains(keysVec[KEY_ONE]));
+        CHECK(bst.contains(keysVec[KEY_TWO]));
+    }
+
+    SUBCASE("removing a node with one child promotes that child") {
+        INFO("subcase: remove one-child node");
+        // Create a parent with a single child by inserting two ordered keys.
+        insert(keysVec[KEY_TWO],  val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_THREE],val<Value>(VALUE_TWO));    // becomes the single child
+
+        CHECK(bst.removeNode(keysVec[KEY_TWO]) == true);
+        expected.erase(keysVec[KEY_TWO]);
+        CHECK(bst.getCount() == expected.size());
+        CHECK_FALSE(bst.contains(keysVec[KEY_TWO]));
+        CHECK(bst.contains(keysVec[KEY_THREE]));
+    }
+
+    SUBCASE("removing a node with two children that IS the root") {
+        INFO("subcase: remove two-children root");
+        // Arrange so root has both left and right children.
+        insert(keysVec[KEY_THREE],val<Value>(VALUE_ONE));    // root
+        insert(keysVec[KEY_TWO],  val<Value>(VALUE_TWO));    // one side
+        insert(keysVec[KEY_ONE],  val<Value>(VALUE_THREE));  // other side
+
+        CHECK(bst.removeNode(keysVec[KEY_THREE]) == true);   // remove root (two children)
+        expected.erase(keysVec[KEY_THREE]);
+        CHECK(bst.getCount() == expected.size());
+        CHECK_FALSE(bst.contains(keysVec[KEY_THREE]));
+        CHECK(bst.contains(keysVec[KEY_TWO]));
+        CHECK(bst.contains(keysVec[KEY_ONE]));
+    }
+
+    SUBCASE("removing a node with two children that is NOT the root") {
+        INFO("subcase: remove internal two-children node");
+        // Use a fourth key to ensure the internal node gets two children.
+        // Pattern: make keysVec[KEY_TWO] an internal node with left (KEY_ONE) and right (KEY_THREE),
+        // under a larger/smaller root from keysVec[3].
+        insert(keysVec[KEY_FOUR],        val<Value>(VALUE_ONE));     // root (4th key in dataset)
+        insert(keysVec[KEY_TWO],  val<Value>(VALUE_TWO));     // becomes internal node
+        insert(keysVec[KEY_ONE],  val<Value>(VALUE_THREE));   // left child of internal
+        insert(keysVec[KEY_THREE],val<Value>(VALUE_ONE));     // right child of internal
+
+        CHECK(bst.removeNode(keysVec[KEY_TWO]) == true);      // remove internal with two children
+        expected.erase(keysVec[KEY_TWO]);
+        CHECK(bst.getCount() == expected.size());
+        CHECK_FALSE(bst.contains(keysVec[KEY_TWO]));
+        CHECK(bst.contains(keysVec[KEY_ONE]));
+        CHECK(bst.contains(keysVec[KEY_THREE]));
+        CHECK(bst.contains(keysVec[KEY_FOUR]));                      // root still present
+    }
+
+    SUBCASE("removing a missing key returns false and leaves count unchanged") {
+        INFO("subcase: remove missing key");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        auto before = bst.getCount();
+        CHECK_FALSE(bst.removeNode(missing_key<Key>()));
+        CHECK(bst.getCount() == before);
+    }
+
+    SUBCASE("removing the same key twice: first true, then false") {
+        INFO("subcase: remove same key twice");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        CHECK(bst.removeNode(keysVec[KEY_ONE]) == true);
+        expected.erase(keysVec[KEY_ONE]);
+        CHECK(bst.getCount() == expected.size());
+
+        CHECK(bst.removeNode(keysVec[KEY_ONE]) == false);     // already removed
+        CHECK(bst.getCount() == expected.size());
+    }
+}

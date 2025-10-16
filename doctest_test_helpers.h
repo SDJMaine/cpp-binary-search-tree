@@ -12,6 +12,7 @@
 #define KEY_ONE 0
 #define KEY_TWO 1
 #define KEY_THREE 2
+#define KEY_FOUR 3
 #define NODE_HEAD_TEST_VAL 5
 #define NODE_HIGH_TEST_VAL 8
 #define DUPLICATE_NEW_VAL 99
