@@ -460,8 +460,7 @@ TEST_CASE("BST<int,string> removeNode test") {
 }
 
 TEST_CASE_TEMPLATE(
-    "BST removeNode behavior",
-    Pair,
+    "BST removeNode behavior", Pair,
     std::pair<int, std::string>,
     std::pair<char, int>,
     std::pair<float, std::string>,
@@ -566,5 +565,62 @@ TEST_CASE_TEMPLATE(
 
         CHECK(bst.removeNode(keysVec[KEY_ONE]) == false);     // already removed
         CHECK(bst.getCount() == expected.size());
+    }
+}
+
+TEST_CASE("BST<int,string> clear() tests") {
+    BinarySearchTree<int, std::string> bst;
+    std::set<int> expected;
+    std::vector<int> keysVec = keys<int>();
+
+    INFO("BST<int,string> clear() tests");
+
+    auto insert = [&](int k, const std::string& v) {
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == expected.size());
+    };
+
+    SUBCASE("clearing an empty tree leaves it unchanged") {
+        INFO("subcase: clear on empty tree");
+        CHECK(bst.isEmpty());
+        bst.clear();
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+    }
+
+    SUBCASE("clear removes all nodes and resets count") {
+        INFO("subcase: clear populated tree");
+        insert(keysVec[KEY_ONE],   val<std::string>(VALUE_ONE));
+        insert(keysVec[KEY_TWO],   val<std::string>(VALUE_TWO));
+        insert(keysVec[KEY_THREE], val<std::string>(VALUE_THREE));
+
+        CHECK_FALSE(bst.isEmpty());
+        CHECK(bst.getCount() == expected.size());
+
+        bst.clear();
+        expected.clear();
+
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+        CHECK(expected.empty());
+    }
+
+    SUBCASE("clear followed by reuse works correctly") {
+        INFO("subcase: clear then reuse");
+        insert(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        insert(keysVec[KEY_TWO], val<std::string>(VALUE_TWO));
+
+        bst.clear();
+        expected.clear();
+
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+
+        // Ensure BST can be reused after clearing
+        insert(keysVec[KEY_THREE], val<std::string>(VALUE_THREE));
+        CHECK_FALSE(bst.isEmpty());
+        CHECK(bst.getCount() == expected.size());
+        CHECK(bst.contains(keysVec[KEY_THREE]));
     }
 }
