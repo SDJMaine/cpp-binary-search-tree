@@ -817,3 +817,57 @@ TEST_CASE_TEMPLATE(
     }
 }
 
+TEST_CASE_TEMPLATE(
+    "BST addNode tests", Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string>
+) {
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    BinarySearchTree<Key, Value> bst;
+    std::set<Key> expected;
+    std::vector<Key> keysVec = keys<Key>();
+    Value out;
+
+    INFO("BST addNode (templated) tests");
+
+    auto insert = [&](const Key& k, const Value& v) {
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == expected.size());
+        CHECK(bst.contains(k));
+    };
+
+    SUBCASE("first-time insert increases count") {
+        INFO("subcase: basic insert");
+        insert(keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<Value>(VALUE_ONE));
+    }
+
+    SUBCASE("inserting multiple distinct keys grows count appropriately") {
+        INFO("subcase: multiple distinct inserts");
+        insert(keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO],   val<Value>(VALUE_TWO));
+        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        CHECK(bst.getCount() == expected.size());
+        CHECK(bst.contains(keysVec[KEY_ONE]));
+        CHECK(bst.contains(keysVec[KEY_TWO]));
+        CHECK(bst.contains(keysVec[KEY_THREE]));
+    }
+
+    SUBCASE("duplicate insert does not change count and updates value") {
+        INFO("subcase: duplicate key overwrite");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+
+        int before = bst.getCount();
+        bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_TWO));   // duplicate
+
+        CHECK(bst.getCount() == before);
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
+        CHECK(out == val<Value>(VALUE_TWO));
+    }
+}
