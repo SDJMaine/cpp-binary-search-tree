@@ -754,3 +754,66 @@ TEST_CASE_TEMPLATE(
         CHECK(bst.getCount() == 0);
     }
 }
+
+TEST_CASE_TEMPLATE(
+    "BST getRootData() tests", Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string>
+) {
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    BinarySearchTree<Key, Value> bst;
+    std::set<Key> expected;
+    std::vector<Key> keysVec = keys<Key>();
+    Key rootKey{};
+    Value rootValue{};
+
+    INFO("BST getRootData() tests (templated)");
+
+    auto insert = [&](const Key& k, const Value& v) {
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == expected.size());
+    };
+
+    SUBCASE("getRootData returns false on empty tree") {
+        INFO("subcase: empty tree");
+        CHECK_FALSE(bst.getRootData(rootKey, rootValue));
+    }
+
+    SUBCASE("getRootData retrieves correct key and value after single insert") {
+        INFO("subcase: single insert");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+
+        CHECK(bst.getRootData(rootKey, rootValue));
+        CHECK(rootKey == keysVec[KEY_ONE]);
+        CHECK(rootValue == val<Value>(VALUE_ONE));
+    }
+
+    SUBCASE("getRootData reflects first inserted key as root") {
+        INFO("subcase: first inserted key remains root");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+
+        CHECK(bst.getRootData(rootKey, rootValue));
+        CHECK(rootKey == keysVec[KEY_ONE]);   // first inserted key = root
+        CHECK(rootValue == val<Value>(VALUE_ONE));
+    }
+
+    SUBCASE("getRootData updates root correctly after clear and reinsertion") {
+        INFO("subcase: clear and reinsertion");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        bst.clear();
+        expected.clear();
+        CHECK_FALSE(bst.getRootData(rootKey, rootValue));
+
+        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        CHECK(bst.getRootData(rootKey, rootValue));
+        CHECK(rootKey == keysVec[KEY_TWO]);
+        CHECK(rootValue == val<Value>(VALUE_TWO));
+    }
+}
+
