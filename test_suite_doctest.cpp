@@ -871,3 +871,89 @@ TEST_CASE_TEMPLATE(
         CHECK(out == val<Value>(VALUE_TWO));
     }
 }
+
+TEST_CASE_TEMPLATE(
+    "BST getHeight() tests", Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string>
+) {
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    BinarySearchTree<Key, Value> bst;
+    std::set<Key> expected;
+    std::vector<Key> keysVec = keys<Key>();
+
+    INFO("BST getHeight() tests (templated)");
+
+    auto insert = [&](const Key& k, const Value& v) {
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == expected.size());
+    };
+
+    SUBCASE("empty tree has height 0") {
+        INFO("subcase: empty height");
+        CHECK(bst.getHeight() == 0);
+    }
+
+    SUBCASE("single insert gives height at least 1") {
+        INFO("subcase: one node height");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        CHECK(bst.getHeight() >= VALUE_ONE);
+        CHECK(bst.getHeight() <= bst.getCount());
+    }
+
+    SUBCASE("height is non-decreasing with inserts") {
+        INFO("subcase: height non-decrease on inserts");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        int h1 = bst.getHeight();
+        CHECK(h1 >= VALUE_ONE);
+        CHECK(h1 <= bst.getCount());
+
+        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        int h2 = bst.getHeight();
+        CHECK(h2 >= h1);
+        CHECK(h2 <= bst.getCount());
+
+        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        int h3 = bst.getHeight();
+        CHECK(h3 >= h2);
+        CHECK(h3 <= bst.getCount());
+    }
+
+    SUBCASE("height adheres to basic bounds after removals") {
+        INFO("subcase: removals keep height within bounds");
+        insert(keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO],   val<Value>(VALUE_TWO));
+        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+
+        int h_before = bst.getHeight();
+        CHECK(h_before >= VALUE_ONE);
+        CHECK(h_before <= bst.getCount());
+
+        bst.removeNode(keysVec[KEY_TWO]);
+        expected.erase(keysVec[KEY_TWO]);
+
+        int h_after = bst.getHeight();
+        CHECK(h_after >= 0);
+        CHECK(h_after <= bst.getCount());
+        // Height should not exceed previous height after a removal
+        CHECK(h_after <= h_before);
+    }
+
+    SUBCASE("clear resets height to 0") {
+        INFO("subcase: height after clear");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        CHECK(bst.getHeight() >= VALUE_ONE);
+
+        bst.clear();
+        expected.clear();
+
+        CHECK(bst.getHeight() == 0);
+        CHECK(bst.getCount() == 0);
+    }
+}
