@@ -690,3 +690,67 @@ TEST_CASE_TEMPLATE(
         CHECK(bst.contains(keysVec[KEY_THREE]));
     }
 }
+
+TEST_CASE_TEMPLATE(
+    "BST isEmpty() behavior",
+    Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string>
+) {
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    BinarySearchTree<Key, Value> bst;
+    std::set<Key> expected;
+    std::vector<Key> keysVec = keys<Key>();
+
+    INFO("BST isEmpty() tests (templated)");
+
+    auto insert = [&](const Key& k, const Value& v) {
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == expected.size());
+    };
+
+    SUBCASE("newly created tree is empty") {
+        INFO("subcase: empty on construction");
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+    }
+
+    SUBCASE("tree is not empty after insertion") {
+        INFO("subcase: non-empty after insert");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        CHECK_FALSE(bst.isEmpty());
+        CHECK(bst.getCount() == expected.size());
+    }
+
+    SUBCASE("tree becomes empty after clear") {
+        INFO("subcase: empty after clear");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+
+        CHECK_FALSE(bst.isEmpty());
+        bst.clear();
+        expected.clear();
+
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+    }
+
+    SUBCASE("tree becomes empty after removing all nodes") {
+        INFO("subcase: empty after removing all nodes");
+        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+
+        CHECK_FALSE(bst.isEmpty());
+        bst.removeNode(keysVec[KEY_ONE]);
+        bst.removeNode(keysVec[KEY_TWO]);
+        expected.clear();
+
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+    }
+}
