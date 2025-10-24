@@ -2,6 +2,7 @@
 
 #include "doctest_test_helpers.h"
 
+
 // VALUE_ONE Single-type test (int,string)
 TEST_CASE("BST<int,string> getCount tests") {
     BinarySearchTree<int,std::string> bst;
@@ -10,28 +11,22 @@ TEST_CASE("BST<int,string> getCount tests") {
 
     INFO("BST<int,string> getCount tests");
 
-    auto insert = [&](int k, const std::string& v){
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     SUBCASE("add increase count") {
         INFO("subcase: add count");
-        insert(key[0], "v1");
-        insert(key[VALUE_ONE], "v2");
+        test_insert_and_check(bst, expected, key[0], std::string("v1"));
+        test_insert_and_check(bst, expected, key[VALUE_ONE], std::string("v2"));
     }
 
     SUBCASE("duplicate add does not change count") {
         INFO("subcase: duplicate add count");
-        insert(key[0], "v1");
+        test_insert_and_check(bst, expected, key[0], std::string("v1"));
         bst.addNode(key[0], "vNEW");
         CHECK(bst.getCount() == expected.size());
     }
 
     SUBCASE("remove existing and missing") {
         INFO("subcase: remove count");
-        insert(key[0], "v1");
+        test_insert_and_check(bst, expected, key[0], std::string("v1"));
         CHECK(bst.removeNode(key[0]) == true);
         expected.erase(key[0]);
         CHECK(bst.getCount() == expected.size());
@@ -41,8 +36,8 @@ TEST_CASE("BST<int,string> getCount tests") {
 
     SUBCASE("clear empties the tree") {
         INFO("subcase: clear tree count");
-        insert(key[0], "v1");
-        insert(key[VALUE_ONE], "v2");
+        test_insert_and_check(bst, expected, key[0], std::string("v1"));
+        test_insert_and_check(bst, expected, key[VALUE_ONE], std::string("v2"));
         bst.clear();
         expected.clear();
         CHECK(bst.getCount() == 0);
@@ -65,28 +60,22 @@ TEST_CASE_TEMPLATE(
     std::set<Key> expected;
     std::vector<Key> keysVec = keys<Key>();
 
-    auto insert = [&](Key k, const Value& v){
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     SUBCASE("add increases count") {
         INFO("subcase: add count");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<Value>(VALUE_TWO));
     }
 
     SUBCASE("duplicate add does not change count") {
         INFO("subcase: duplicate add count");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
         bst.addNode(keysVec[KEY_ONE], val<Value>(DUPLICATE_NEW_VAL));  // duplicate key
         CHECK(bst.getCount() == expected.size());
     }
 
     SUBCASE("remove existing and missing") {
         INFO("subcase: remove count");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
         CHECK(bst.removeNode(keysVec[KEY_ONE]) == true);
         expected.erase(keysVec[KEY_ONE]);
         CHECK(bst.getCount() == expected.size());
@@ -97,8 +86,8 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("clear empties the tree") {
         INFO("subcase: clear tree count");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<Value>(VALUE_TWO));
         bst.clear();
         expected.clear();
         CHECK(bst.getCount() == 0);
@@ -166,7 +155,7 @@ TEST_CASE_TEMPLATE(
     std::pair<char, int>,
     std::pair<float, std::string>,
     std::pair<std::string, std::string> ) {
-    
+
     using Key   = typename Pair::first_type;
     using Value = typename Pair::second_type;
 
@@ -368,12 +357,6 @@ TEST_CASE("BST<int,string> removeNode test") {
     std::set<int> expected;
     std::vector<int> keysVec = keys<int>();
 
-    auto insert = [&](int k, const std::string& v){
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     INFO("BST<int,string> removeNode tests");
 
     SUBCASE("returns false on empty tree") {
@@ -383,9 +366,9 @@ TEST_CASE("BST<int,string> removeNode test") {
 
     SUBCASE("removing a leaf returns true and updates state") {
         INFO("subcase: remove leaf");
-        insert(keysVec[KEY_ONE],  val<std::string>(VALUE_ONE));   // root
-        insert(keysVec[KEY_TWO],  val<std::string>(VALUE_TWO));   // left
-        insert(keysVec[KEY_THREE],val<std::string>(VALUE_THREE)); // leaf under left
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE],  val<std::string>(VALUE_ONE));   // root
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],  val<std::string>(VALUE_TWO));   // left
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE],val<std::string>(VALUE_THREE)); // leaf under left
 
         CHECK(bst.removeNode(keysVec[KEY_THREE]) == true);
         expected.erase(keysVec[KEY_THREE]);
@@ -397,8 +380,8 @@ TEST_CASE("BST<int,string> removeNode test") {
 
      SUBCASE("removing a node with one child promotes that child") {
         INFO("subcase: remove one-child node");
-        insert(keysVec[KEY_TWO],  val<std::string>(VALUE_ONE));   // root
-        insert(keysVec[KEY_THREE],val<std::string>(VALUE_TWO));   // right child
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],  val<std::string>(VALUE_ONE));   // root
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE],val<std::string>(VALUE_TWO));   // right child
 
         CHECK(bst.removeNode(keysVec[KEY_TWO]) == true);          // remove node w/ one child
         expected.erase(keysVec[KEY_TWO]);
@@ -409,9 +392,9 @@ TEST_CASE("BST<int,string> removeNode test") {
 
     SUBCASE("removing a node with two children that is the root") {
         INFO("subcase: remove two-children root");
-        insert(keysVec[KEY_THREE],val<std::string>(VALUE_ONE));   // root
-        insert(keysVec[KEY_TWO],  val<std::string>(VALUE_TWO));   // left
-        insert(keysVec[KEY_ONE],  val<std::string>(VALUE_THREE)); // right
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE],val<std::string>(VALUE_ONE));   // root
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],  val<std::string>(VALUE_TWO));   // left
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE],  val<std::string>(VALUE_THREE)); // right
 
         CHECK(bst.removeNode(keysVec[KEY_THREE]) == true);        // remove root (two children)
         expected.erase(keysVec[KEY_THREE]);
@@ -424,10 +407,10 @@ TEST_CASE("BST<int,string> removeNode test") {
     SUBCASE("removing a node with two children that is NOT the root") {
         INFO("subcase: remove internal two-children node");
         // Build tree where middle node (e.g., 6) has both left and right children
-        insert(8,  val<std::string>(VALUE_ONE));   // root
-        insert(5,  val<std::string>(VALUE_TWO));   // left child of root
-        insert(6,  val<std::string>(VALUE_THREE)); // right child of 5
-        insert(4,  val<std::string>(VALUE_ONE));   // left child of 5
+        test_insert_and_check(bst, expected, 8,  val<std::string>(VALUE_ONE));   // root
+        test_insert_and_check(bst, expected, 5,  val<std::string>(VALUE_TWO));   // left child of root
+        test_insert_and_check(bst, expected, 6,  val<std::string>(VALUE_THREE)); // right child of 5
+        test_insert_and_check(bst, expected, 4,  val<std::string>(VALUE_ONE));   // left child of 5
 
         CHECK(bst.removeNode(5) == true);          // 5 has two children (4,6)
         expected.erase(5);
@@ -440,7 +423,7 @@ TEST_CASE("BST<int,string> removeNode test") {
 
     SUBCASE("removing a missing key returns false and leaves count unchanged") {
         INFO("subcase: remove missing key");
-        insert(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
         auto before = bst.getCount();
         CHECK_FALSE(bst.removeNode(missing_key<int>()));
         CHECK(bst.getCount() == before);
@@ -448,7 +431,7 @@ TEST_CASE("BST<int,string> removeNode test") {
 
     SUBCASE("removing the same key twice: first true, then false") {
         INFO("subcase: remove same key twice");
-        insert(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
         CHECK(bst.removeNode(keysVec[KEY_ONE]) == true);
         expected.erase(keysVec[KEY_ONE]);
         CHECK(bst.getCount() == expected.size());
@@ -473,12 +456,6 @@ TEST_CASE_TEMPLATE(
     std::set<Key> expected;
     std::vector<Key> keysVec = keys<Key>();
 
-    auto insert = [&](Key k, const Value& v){
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     INFO("BST removeNode tests (templated)");
 
     SUBCASE("returns false on empty tree") {
@@ -489,9 +466,9 @@ TEST_CASE_TEMPLATE(
     SUBCASE("removing a leaf returns true and updates state") {
         INFO("subcase: remove leaf");
         // Build a shape where the third inserted key is a leaf.
-        insert(keysVec[KEY_ONE],  val<Value>(VALUE_ONE));    // root
-        insert(keysVec[KEY_TWO],  val<Value>(VALUE_TWO));    // goes left or right
-        insert(keysVec[KEY_THREE],val<Value>(VALUE_THREE));  // becomes a leaf under previous
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE],  val<Value>(VALUE_ONE));    // root
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],  val<Value>(VALUE_TWO));    // goes left or right
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE],val<Value>(VALUE_THREE));  // becomes a leaf under previous
 
         CHECK(bst.removeNode(keysVec[KEY_THREE]) == true);
         expected.erase(keysVec[KEY_THREE]);
@@ -504,8 +481,8 @@ TEST_CASE_TEMPLATE(
     SUBCASE("removing a node with one child promotes that child") {
         INFO("subcase: remove one-child node");
         // Create a parent with a single child by inserting two ordered keys.
-        insert(keysVec[KEY_TWO],  val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_THREE],val<Value>(VALUE_TWO));    // becomes the single child
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],  val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE],val<Value>(VALUE_TWO));    // becomes the single child
 
         CHECK(bst.removeNode(keysVec[KEY_TWO]) == true);
         expected.erase(keysVec[KEY_TWO]);
@@ -517,9 +494,9 @@ TEST_CASE_TEMPLATE(
     SUBCASE("removing a node with two children that IS the root") {
         INFO("subcase: remove two-children root");
         // Arrange so root has both left and right children.
-        insert(keysVec[KEY_THREE],val<Value>(VALUE_ONE));    // root
-        insert(keysVec[KEY_TWO],  val<Value>(VALUE_TWO));    // one side
-        insert(keysVec[KEY_ONE],  val<Value>(VALUE_THREE));  // other side
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE],val<Value>(VALUE_ONE));    // root
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],  val<Value>(VALUE_TWO));    // one side
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE],  val<Value>(VALUE_THREE));  // other side
 
         CHECK(bst.removeNode(keysVec[KEY_THREE]) == true);   // remove root (two children)
         expected.erase(keysVec[KEY_THREE]);
@@ -532,12 +509,10 @@ TEST_CASE_TEMPLATE(
     SUBCASE("removing a node with two children that is NOT the root") {
         INFO("subcase: remove internal two-children node");
         // Use a fourth key to ensure the internal node gets two children.
-        // Pattern: make keysVec[KEY_TWO] an internal node with left (KEY_ONE) and right (KEY_THREE),
-        // under a larger/smaller root from keysVec[3].
-        insert(keysVec[KEY_FOUR],        val<Value>(VALUE_ONE));     // root (4th key in dataset)
-        insert(keysVec[KEY_TWO],  val<Value>(VALUE_TWO));     // becomes internal node
-        insert(keysVec[KEY_ONE],  val<Value>(VALUE_THREE));   // left child of internal
-        insert(keysVec[KEY_THREE],val<Value>(VALUE_ONE));     // right child of internal
+        test_insert_and_check(bst, expected, keysVec[KEY_FOUR],        val<Value>(VALUE_ONE));     // root
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],  val<Value>(VALUE_TWO));     // internal
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE],  val<Value>(VALUE_THREE));   // left child
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE],val<Value>(VALUE_ONE));     // right child
 
         CHECK(bst.removeNode(keysVec[KEY_TWO]) == true);      // remove internal with two children
         expected.erase(keysVec[KEY_TWO]);
@@ -545,12 +520,12 @@ TEST_CASE_TEMPLATE(
         CHECK_FALSE(bst.contains(keysVec[KEY_TWO]));
         CHECK(bst.contains(keysVec[KEY_ONE]));
         CHECK(bst.contains(keysVec[KEY_THREE]));
-        CHECK(bst.contains(keysVec[KEY_FOUR]));                      // root still present
+        CHECK(bst.contains(keysVec[KEY_FOUR]));               // root still present
     }
 
     SUBCASE("removing a missing key returns false and leaves count unchanged") {
         INFO("subcase: remove missing key");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
         auto before = bst.getCount();
         CHECK_FALSE(bst.removeNode(missing_key<Key>()));
         CHECK(bst.getCount() == before);
@@ -558,7 +533,7 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("removing the same key twice: first true, then false") {
         INFO("subcase: remove same key twice");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
         CHECK(bst.removeNode(keysVec[KEY_ONE]) == true);
         expected.erase(keysVec[KEY_ONE]);
         CHECK(bst.getCount() == expected.size());
@@ -575,12 +550,6 @@ TEST_CASE("BST<int,string> clear() tests") {
 
     INFO("BST<int,string> clear() tests");
 
-    auto insert = [&](int k, const std::string& v) {
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     SUBCASE("clearing an empty tree leaves it unchanged") {
         INFO("subcase: clear on empty tree");
         CHECK(bst.isEmpty());
@@ -591,9 +560,9 @@ TEST_CASE("BST<int,string> clear() tests") {
 
     SUBCASE("clear removes all nodes and resets count") {
         INFO("subcase: clear populated tree");
-        insert(keysVec[KEY_ONE],   val<std::string>(VALUE_ONE));
-        insert(keysVec[KEY_TWO],   val<std::string>(VALUE_TWO));
-        insert(keysVec[KEY_THREE], val<std::string>(VALUE_THREE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE],   val<std::string>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],   val<std::string>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE], val<std::string>(VALUE_THREE));
 
         CHECK_FALSE(bst.isEmpty());
         CHECK(bst.getCount() == expected.size());
@@ -608,8 +577,8 @@ TEST_CASE("BST<int,string> clear() tests") {
 
     SUBCASE("clear followed by reuse works correctly") {
         INFO("subcase: clear then reuse");
-        insert(keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
-        insert(keysVec[KEY_TWO], val<std::string>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<std::string>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<std::string>(VALUE_TWO));
 
         bst.clear();
         expected.clear();
@@ -618,7 +587,7 @@ TEST_CASE("BST<int,string> clear() tests") {
         CHECK(bst.getCount() == 0);
 
         // Ensure BST can be reused after clearing
-        insert(keysVec[KEY_THREE], val<std::string>(VALUE_THREE));
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE], val<std::string>(VALUE_THREE));
         CHECK_FALSE(bst.isEmpty());
         CHECK(bst.getCount() == expected.size());
         CHECK(bst.contains(keysVec[KEY_THREE]));
@@ -641,12 +610,6 @@ TEST_CASE_TEMPLATE(
 
     INFO("BST clear() tests (templated)");
 
-    auto insert = [&](const Key& k, const Value& v) {
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     SUBCASE("clearing an empty tree leaves it unchanged") {
         INFO("subcase: clear on empty tree");
         CHECK(bst.isEmpty());
@@ -657,9 +620,9 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("clear removes all nodes and resets count") {
         INFO("subcase: clear populated tree");
-        insert(keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO],   val<Value>(VALUE_TWO));
-        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],   val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE], val<Value>(VALUE_THREE));
 
         CHECK_FALSE(bst.isEmpty());
         CHECK(bst.getCount() == expected.size());
@@ -674,8 +637,8 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("clear followed by reuse works correctly") {
         INFO("subcase: clear then reuse");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<Value>(VALUE_TWO));
 
         bst.clear();
         expected.clear();
@@ -684,7 +647,7 @@ TEST_CASE_TEMPLATE(
         CHECK(bst.getCount() == 0);
 
         // Ensure BST accepts new inserts after clear
-        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE], val<Value>(VALUE_THREE));
         CHECK_FALSE(bst.isEmpty());
         CHECK(bst.getCount() == expected.size());
         CHECK(bst.contains(keysVec[KEY_THREE]));
@@ -708,12 +671,6 @@ TEST_CASE_TEMPLATE(
 
     INFO("BST isEmpty() tests (templated)");
 
-    auto insert = [&](const Key& k, const Value& v) {
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     SUBCASE("newly created tree is empty") {
         INFO("subcase: empty on construction");
         CHECK(bst.isEmpty());
@@ -722,15 +679,15 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("tree is not empty after insertion") {
         INFO("subcase: non-empty after insert");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
         CHECK_FALSE(bst.isEmpty());
         CHECK(bst.getCount() == expected.size());
     }
 
     SUBCASE("tree becomes empty after clear") {
         INFO("subcase: empty after clear");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<Value>(VALUE_TWO));
 
         CHECK_FALSE(bst.isEmpty());
         bst.clear();
@@ -742,8 +699,8 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("tree becomes empty after removing all nodes") {
         INFO("subcase: empty after removing all nodes");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<Value>(VALUE_TWO));
 
         CHECK_FALSE(bst.isEmpty());
         bst.removeNode(keysVec[KEY_ONE]);
@@ -773,12 +730,6 @@ TEST_CASE_TEMPLATE(
 
     INFO("BST getRootData() tests (templated)");
 
-    auto insert = [&](const Key& k, const Value& v) {
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     SUBCASE("getRootData returns false on empty tree") {
         INFO("subcase: empty tree");
         CHECK_FALSE(bst.getRootData(rootKey, rootValue));
@@ -786,7 +737,7 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("getRootData retrieves correct key and value after single insert") {
         INFO("subcase: single insert");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
 
         CHECK(bst.getRootData(rootKey, rootValue));
         CHECK(rootKey == keysVec[KEY_ONE]);
@@ -795,8 +746,8 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("getRootData reflects first inserted key as root") {
         INFO("subcase: first inserted key remains root");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<Value>(VALUE_TWO));
 
         CHECK(bst.getRootData(rootKey, rootValue));
         CHECK(rootKey == keysVec[KEY_ONE]);   // first inserted key = root
@@ -805,12 +756,12 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("getRootData updates root correctly after clear and reinsertion") {
         INFO("subcase: clear and reinsertion");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
         bst.clear();
         expected.clear();
         CHECK_FALSE(bst.getRootData(rootKey, rootValue));
 
-        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<Value>(VALUE_TWO));
         CHECK(bst.getRootData(rootKey, rootValue));
         CHECK(rootKey == keysVec[KEY_TWO]);
         CHECK(rootValue == val<Value>(VALUE_TWO));
@@ -834,25 +785,18 @@ TEST_CASE_TEMPLATE(
 
     INFO("BST addNode (templated) tests");
 
-    auto insert = [&](const Key& k, const Value& v) {
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-        CHECK(bst.contains(k));
-    };
-
     SUBCASE("first-time insert increases count") {
         INFO("subcase: basic insert");
-        insert(keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
+        test_insert_expect_count_and_contains(bst, expected, keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
         CHECK(bst.getNode(keysVec[KEY_ONE], out));
         CHECK(out == val<Value>(VALUE_ONE));
     }
 
     SUBCASE("inserting multiple distinct keys grows count appropriately") {
         INFO("subcase: multiple distinct inserts");
-        insert(keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO],   val<Value>(VALUE_TWO));
-        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        test_insert_expect_count_and_contains(bst, expected, keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
+        test_insert_expect_count_and_contains(bst, expected, keysVec[KEY_TWO],   val<Value>(VALUE_TWO));
+        test_insert_expect_count_and_contains(bst, expected, keysVec[KEY_THREE], val<Value>(VALUE_THREE));
         CHECK(bst.getCount() == expected.size());
         CHECK(bst.contains(keysVec[KEY_ONE]));
         CHECK(bst.contains(keysVec[KEY_TWO]));
@@ -861,7 +805,7 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("duplicate insert does not change count and updates value") {
         INFO("subcase: duplicate key overwrite");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_expect_count_and_contains(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
 
         int before = bst.getCount();
         bst.addNode(keysVec[KEY_ONE], val<Value>(VALUE_TWO));   // duplicate
@@ -888,12 +832,6 @@ TEST_CASE_TEMPLATE(
 
     INFO("BST getHeight() tests (templated)");
 
-    auto insert = [&](const Key& k, const Value& v) {
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     SUBCASE("empty tree has height 0") {
         INFO("subcase: empty height");
         CHECK(bst.getHeight() == 0);
@@ -901,24 +839,24 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("single insert gives height at least 1") {
         INFO("subcase: one node height");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
         CHECK(bst.getHeight() >= VALUE_ONE);
         CHECK(bst.getHeight() <= bst.getCount());
     }
 
     SUBCASE("height is non-decreasing with inserts") {
         INFO("subcase: height non-decrease on inserts");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
         int h1 = bst.getHeight();
         CHECK(h1 >= VALUE_ONE);
         CHECK(h1 <= bst.getCount());
 
-        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<Value>(VALUE_TWO));
         int h2 = bst.getHeight();
         CHECK(h2 >= h1);
         CHECK(h2 <= bst.getCount());
 
-        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE], val<Value>(VALUE_THREE));
         int h3 = bst.getHeight();
         CHECK(h3 >= h2);
         CHECK(h3 <= bst.getCount());
@@ -926,9 +864,9 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("height adheres to basic bounds after removals") {
         INFO("subcase: removals keep height within bounds");
-        insert(keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO],   val<Value>(VALUE_TWO));
-        insert(keysVec[KEY_THREE], val<Value>(VALUE_THREE));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE],   val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO],   val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_THREE], val<Value>(VALUE_THREE));
 
         int h_before = bst.getHeight();
         CHECK(h_before >= VALUE_ONE);
@@ -946,8 +884,8 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("clear resets height to 0") {
         INFO("subcase: height after clear");
-        insert(keysVec[KEY_ONE], val<Value>(VALUE_ONE));
-        insert(keysVec[KEY_TWO], val<Value>(VALUE_TWO));
+        test_insert_and_check(bst, expected, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_insert_and_check(bst, expected, keysVec[KEY_TWO], val<Value>(VALUE_TWO));
         CHECK(bst.getHeight() >= VALUE_ONE);
 
         bst.clear();
@@ -965,12 +903,6 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
 
     INFO("BST<int,string> getHeight() tests");
 
-    auto insert = [&](int k, const std::string& v) {
-        bst.addNode(k, v);
-        expected.insert(k);
-        CHECK(bst.getCount() == expected.size());
-    };
-
     SUBCASE("empty tree has height 0") {
         INFO("subcase: empty height");
         CHECK(bst.getHeight() == 0);
@@ -978,7 +910,7 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
 
     SUBCASE("single insert gives height 1") {
         INFO("subcase: one node height");
-        insert(5, val<std::string>(VALUE_ONE));
+        test_insert_and_check(bst, expected, 5, val<std::string>(VALUE_ONE));
         CHECK(bst.getHeight() == 1);
     }
 
@@ -986,7 +918,7 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
         INFO("subcase: right-skewed chain");
         std::vector<int> ordered = {1, 2, 3};
         for (int i = 0; i < ordered.size(); ++i)
-            insert(ordered[i], val<std::string>(i + 1));
+            test_insert_and_check(bst, expected, ordered[i], val<std::string>(i + 1));
 
         // Each node added to the right increases height by 1
         CHECK(bst.getHeight() == bst.getCount());
@@ -996,7 +928,7 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
         INFO("subcase: left-skewed chain");
         std::vector<int> ordered = {3, 2, 1};
         for (int i = 0; i < ordered.size(); ++i)
-            insert(ordered[i], val<std::string>(i + 1));
+            test_insert_and_check(bst, expected, ordered[i], val<std::string>(i + 1));
 
         // Each node added to the left increases height by 1
         CHECK(bst.getHeight() == bst.getCount());
@@ -1007,7 +939,7 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
         // Insert median first, then left and right
         std::vector<int> ordered = {2, 1, 3};
         for (int i = 0; i < ordered.size(); ++i)
-            insert(ordered[i], val<std::string>(i + 1));
+            test_insert_and_check(bst, expected, ordered[i], val<std::string>(i + 1));
 
         // Perfectly balanced 3-node tree has height = 2 (nodes-based)
         CHECK(bst.getHeight() == 2);
@@ -1015,8 +947,8 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
 
     SUBCASE("height returns to 0 after clear") {
         INFO("subcase: reset height after clear");
-        insert(1, val<std::string>(VALUE_ONE));
-        insert(2, val<std::string>(VALUE_TWO));
+        test_insert_and_check(bst, expected, 1, val<std::string>(VALUE_ONE));
+        test_insert_and_check(bst, expected, 2, val<std::string>(VALUE_TWO));
         CHECK(bst.getHeight() > 0);
 
         bst.clear();
@@ -1050,5 +982,78 @@ TEST_CASE_TEMPLATE(
         Key rootKey{};
         Value rootValue{};
         CHECK_FALSE(bst.getRootData(rootKey, rootValue));
+    }
+}
+
+TEST_CASE_TEMPLATE(
+    "BST safety and edge-case behavior",
+    Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string>
+) {
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    INFO("BST safety and edge-case tests (templated)");
+
+    SUBCASE("getNode does not modify out parameter on miss") {
+        INFO("subcase: getNode preserves out");
+        BinarySearchTree<Key,Value> bst;
+        Value out = val<Value>(VALUE_ONE);
+        CHECK_FALSE(bst.getNode(missing_key<Key>(), out));
+        CHECK(out == val<Value>(VALUE_ONE));
+    }
+
+    SUBCASE("contains and getNode do not change count") {
+        INFO("subcase: side-effect-free queries");
+        BinarySearchTree<Key,Value> bst;
+        std::vector<Key> keysVec = keys<Key>();
+
+        test_simple_insert(bst, keysVec[0], val<Value>(VALUE_ONE));
+        int before = bst.getCount();
+
+        Value out;
+        CHECK(bst.contains(keysVec[0]));
+        CHECK_FALSE(bst.contains(missing_key<Key>()));
+        CHECK(bst.getNode(keysVec[0], out));
+        CHECK_FALSE(bst.getNode(missing_key<Key>(), out));
+        CHECK(bst.getCount() == before);
+    }
+
+    SUBCASE("clear is idempotent") {
+        INFO("subcase: clear() can be called repeatedly");
+        BinarySearchTree<Key,Value> bst;
+        std::vector<Key> keysVec = keys<Key>();
+        test_simple_insert(bst, keysVec[0], val<Value>(VALUE_ONE));
+
+        bst.clear();
+        CHECK(bst.getCount() == 0);
+        bst.clear(); // call again
+        CHECK(bst.getCount() == 0);
+        CHECK(bst.isEmpty());
+    }
+
+    SUBCASE("duplicate add overwrites value without increasing count") {
+        INFO("subcase: duplicate add overwrites");
+        BinarySearchTree<Key,Value> bst;
+        std::vector<Key> keysVec = keys<Key>();
+        test_simple_insert(bst, keysVec[0], val<Value>(VALUE_ONE));
+        test_simple_insert(bst, keysVec[0], val<Value>(VALUE_TWO));  // duplicate key
+
+        Value out;
+        CHECK(bst.getNode(keysVec[0], out));
+        CHECK(out == val<Value>(VALUE_TWO));
+        CHECK(bst.getCount() == 1);
+    }
+
+    SUBCASE("getRootData leaves outputs unchanged on empty tree") {
+        INFO("subcase: getRootData preserves outputs when false");
+        BinarySearchTree<Key,Value> bst;
+        Key   rk = Key{};
+        Value rv = val<Value>(VALUE_ONE);
+        CHECK_FALSE(bst.getRootData(rk, rv));
+        CHECK(rv == val<Value>(VALUE_ONE));
     }
 }

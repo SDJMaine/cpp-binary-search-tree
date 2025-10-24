@@ -1,10 +1,18 @@
 #ifndef A5_DOCTEST_TEST_HELPERS_H
 #define A5_DOCTEST_TEST_HELPERS_H
 
+
+// Standard
 #include <string>
 #include <vector>
+#include <sstream>
+
+// Local
 #include "doctest.h"
 #include "binarysearchtree.h"
+#include "test_suite_helper_functions.h"
+
+// ---- Constants ----
 
 #define VALUE_ONE 1
 #define VALUE_TWO 2
