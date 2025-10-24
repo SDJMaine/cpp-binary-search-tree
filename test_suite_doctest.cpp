@@ -1026,3 +1026,29 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
         CHECK(bst.getCount() == 0);
     }
 }
+
+
+TEST_CASE_TEMPLATE(
+    "BST constructor tests", Pair,
+    std::pair<int, std::string>,
+    std::pair<char, int>,
+    std::pair<float, std::string>,
+    std::pair<std::string, std::string>
+) {
+    using Key   = typename Pair::first_type;
+    using Value = typename Pair::second_type;
+
+    INFO("BST constructor tests (templated)");
+
+    SUBCASE("default constructor creates empty tree") {
+        INFO("subcase: default constructor");
+        BinarySearchTree<Key, Value> bst;
+        CHECK(bst.isEmpty());
+        CHECK(bst.getCount() == 0);
+        CHECK(bst.getHeight() == 0);
+
+        Key rootKey{};
+        Value rootValue{};
+        CHECK_FALSE(bst.getRootData(rootKey, rootValue));
+    }
+}
