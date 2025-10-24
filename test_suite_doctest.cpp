@@ -8,7 +8,7 @@
 
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
-#include "doctest_test_helpers.h"
+#include "test_suite_doctest.h"
 
 // VALUE_ONE Single-type test (int,string)
 TEST_CASE("BST<int,string> getCount tests") {

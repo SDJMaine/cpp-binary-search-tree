@@ -18,7 +18,7 @@
 // Local
 #include "binarysearchtree.h"
 #include "doctest.h"
-#include "doctest_test_helpers.h"
+#include "test_suite_doctest.h"
 
 // Helper Functions & Test Datasets
 template <typename Key>
