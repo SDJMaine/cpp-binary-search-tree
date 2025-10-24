@@ -8,6 +8,13 @@
 #include "main.h"
 
 int main() {
+    /* **********************************
+     * This function is the application driver.
+     *
+     * @param na : na
+     * @exception na : na
+     * @return (int) : application exit code
+     * **********************************/
     std::cout << "Binary Search Tree Assignment Start" << std::endl;
 
     std::string testGet = "Empty";

@@ -1,7 +1,14 @@
+/* *************************************************
+*  Name: Shayene Johnson
+*  Assignment: Challenge
+*  Purpose: Main program for testing a
+*           BST class implemented in
+*           binarysearchtree.cpp/.h files
+************************************************* */
+
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
 #include "doctest_test_helpers.h"
-
 
 // VALUE_ONE Single-type test (int,string)
 TEST_CASE("BST<int,string> getCount tests") {

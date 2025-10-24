@@ -1,6 +1,12 @@
+/* *************************************************
+*  Name: Shayene Johnson
+*  Assignment: Assignment 5
+*  Purpose: Declaration file for
+*           doctest_test_helpers.cpp
+************************************************* */
+
 #ifndef A5_DOCTEST_TEST_HELPERS_H
 #define A5_DOCTEST_TEST_HELPERS_H
-
 
 // Standard
 #include <string>
@@ -43,7 +49,7 @@ template<> inline std::vector<std::string> keys<std::string>() { return {"Alpha"
 template<> inline std::string missing_key<std::string>() { return "missingKey"; }
 
 // ---- Values ----
-template<typename Value> Value val(int i);
+template<typename Value> Value val(int);
 template<> inline std::string val<std::string>(int i){ return "v"+std::to_string(i); }
 template<> inline int         val<int>(int i){ return i; }
 

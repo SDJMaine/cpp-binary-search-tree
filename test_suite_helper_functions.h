@@ -1,4 +1,9 @@
-
+/* *************************************************
+*  Name: Shayene Johnson
+*  Assignment: Assignment 5
+*  Purpose: Declaration file for
+*           doctest_test_suite_helper_functions.cpp
+************************************************* */
 
 #ifndef A5_TEST_SUITE_HELPER_FUNCTIONS_H
 #define A5_TEST_SUITE_HELPER_FUNCTIONS_H
