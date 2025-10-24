@@ -30,21 +30,20 @@ public:
     Getters/Accessors
     ***********************/
 
-    void clear();
-    void addNode(const Key&, const Value&);
     bool getRootData(Key&, Value&);
+    bool isEmpty();
+    int  getCount() const;
+    int  getHeight();
+    bool getNode(const Key&, Value&);
+    bool contains(const Key&);
 
     /**********************
     Setters/Mutators
     ***********************/
 
-    bool isEmpty();
-    int getCount() const;
-    int getHeight();
-
+    void clear();
+    void addNode(const Key&, const Value&);
     bool removeNode(const Key&);
-    bool getNode(const Key&, Value&);
-    bool contains(const Key&);
 
     /**********************
     Printing Methods
@@ -67,7 +66,7 @@ private:
 
     bool getNode(const Key&, Value&, Node<Key, Value>*);
     bool contains(const Key&, Node<Key, Value>*);
-    int getHeight(Node<Key, Value>*);
+    int  getHeight(Node<Key, Value>*);
 
     void clear(Node<Key, Value>*);
     void inOrder(Node<Key, Value>*);
