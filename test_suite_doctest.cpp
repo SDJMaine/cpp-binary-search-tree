@@ -1068,7 +1068,7 @@ TEST_CASE_TEMPLATE(
         INFO("subcase: getRootData preserves outputs when false");
         BinarySearchTree<Key,Value> bst;
         Key   rk = Key{};
-        Value rv = val<Value>(VALUE_ONE);
+        auto rv = val<Value>(VALUE_ONE);
         CHECK_FALSE(bst.getRootData(rk, rv));
         CHECK(rv == val<Value>(VALUE_ONE));
     }
