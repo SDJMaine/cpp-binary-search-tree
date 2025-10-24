@@ -3,7 +3,6 @@
 #ifndef A5_TEST_SUITE_HELPER_FUNCTIONS_H
 #define A5_TEST_SUITE_HELPER_FUNCTIONS_H
 
-
 #include <string>
 #include <vector>
 #include <algorithm>
@@ -14,21 +13,21 @@
 
 // Inserts (k,v), updates expected, and CHECKs count.
 template <typename Key, typename Value>
-void test_insert_and_check(BinarySearchTree<Key, Value>& bst,
-                           std::set<Key>& expected,
-                           const Key& k,
-                           const Value& v);
+void test_insert_and_check(BinarySearchTree<Key, Value>&,
+                           std::set<Key>&,
+                           const Key&,
+                           const Value&);
 
 // Inserts (k,v), updates expected, and CHECKs count and contains(k).
 template <typename Key, typename Value>
-void test_insert_expect_count_and_contains(BinarySearchTree<Key, Value>& bst,
-                                           std::set<Key>& expected,
-                                           const Key& k,
-                                           const Value& v);
+void test_insert_expect_count_and_contains(BinarySearchTree<Key, Value>&,
+                                           std::set<Key>&,
+                                           const Key&,
+                                           const Value&);
 
 // Simple insert without touching expected or doing CHECKs.
 template <typename Key, typename Value>
-void test_simple_insert(BinarySearchTree<Key, Value>& bst,
-                        const Key& k,
-                        const Value& v);
+void test_simple_insert(BinarySearchTree<Key, Value>&,
+                        const Key&,
+                        const Value&);
 #endif //A5_TEST_SUITE_HELPER_FUNCTIONS_H
