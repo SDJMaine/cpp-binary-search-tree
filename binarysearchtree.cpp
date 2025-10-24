@@ -71,7 +71,7 @@ void BinarySearchTree<Key, Value>::clear(Node<Key, Value>* node) {
         clear(node->left);
         clear(node->right);
         delete node;
-    };
+    }
 }
 
 template <typename Key, typename Value>

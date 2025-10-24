@@ -20,22 +20,22 @@ TEST_CASE("BST<int,string> getCount tests") {
 
     SUBCASE("add increase count") {
         INFO("subcase: add count");
-        test_insert_and_check(bst, expected, key[0], std::string("v1"));
+        test_insert_and_check(bst, expected, key[KEY_ONE], std::string("v1"));
         test_insert_and_check(bst, expected, key[VALUE_ONE], std::string("v2"));
     }
 
     SUBCASE("duplicate add does not change count") {
         INFO("subcase: duplicate add count");
-        test_insert_and_check(bst, expected, key[0], std::string("v1"));
-        bst.addNode(key[0], "vNEW");
+        test_insert_and_check(bst, expected, key[KEY_ONE], std::string("v1"));
+        bst.addNode(key[KEY_ONE], "vNEW");
         CHECK(bst.getCount() == expected.size());
     }
 
     SUBCASE("remove existing and missing") {
         INFO("subcase: remove count");
-        test_insert_and_check(bst, expected, key[0], std::string("v1"));
-        CHECK(bst.removeNode(key[0]) == true);
-        expected.erase(key[0]);
+        test_insert_and_check(bst, expected, key[KEY_ONE], std::string("v1"));
+        CHECK(bst.removeNode(key[KEY_ONE]) == true);
+        expected.erase(key[KEY_ONE]);
         CHECK(bst.getCount() == expected.size());
         CHECK(bst.removeNode(NOT_IN_TREE_VAL) == false);
         CHECK(bst.getCount() == expected.size());
@@ -43,7 +43,7 @@ TEST_CASE("BST<int,string> getCount tests") {
 
     SUBCASE("clear empties the tree") {
         INFO("subcase: clear tree count");
-        test_insert_and_check(bst, expected, key[0], std::string("v1"));
+        test_insert_and_check(bst, expected, key[KEY_ONE], std::string("v1"));
         test_insert_and_check(bst, expected, key[VALUE_ONE], std::string("v2"));
         bst.clear();
         expected.clear();
@@ -172,7 +172,7 @@ TEST_CASE_TEMPLATE(
 
     SUBCASE("empty tree contains nothing") {
         INFO("subcase: empty tree");
-        CHECK_FALSE(bst.contains(keys<Key>()[0]));
+        CHECK_FALSE(bst.contains(keys<Key>()[KEY_ONE]));
         CHECK_FALSE(bst.contains(missing_key<Key>()));
     }
 
@@ -414,18 +414,18 @@ TEST_CASE("BST<int,string> removeNode test") {
     SUBCASE("removing a node with two children that is NOT the root") {
         INFO("subcase: remove internal two-children node");
         // Build tree where middle node (e.g., 6) has both left and right children
-        test_insert_and_check(bst, expected, 8,  val<std::string>(VALUE_ONE));   // root
-        test_insert_and_check(bst, expected, 5,  val<std::string>(VALUE_TWO));   // left child of root
-        test_insert_and_check(bst, expected, 6,  val<std::string>(VALUE_THREE)); // right child of 5
-        test_insert_and_check(bst, expected, 4,  val<std::string>(VALUE_ONE));   // left child of 5
+        test_insert_and_check(bst, expected, NODE_HIGH_TEST_VAL,  val<std::string>(VALUE_ONE));   // root
+        test_insert_and_check(bst, expected, NODE_HEAD_TEST_VAL,  val<std::string>(VALUE_TWO));   // left child of root
+        test_insert_and_check(bst, expected, VALUE_SIX,           val<std::string>(VALUE_THREE)); // right child of 5
+        test_insert_and_check(bst, expected, VALUE_FOUR,          val<std::string>(VALUE_ONE));   // left child of 5
 
-        CHECK(bst.removeNode(5) == true);          // 5 has two children (4,6)
-        expected.erase(5);
+        CHECK(bst.removeNode(NODE_HEAD_TEST_VAL) == true);          // 5 has two children (4,6)
+        expected.erase(NODE_HEAD_TEST_VAL);
         CHECK(bst.getCount() == expected.size());
-        CHECK_FALSE(bst.contains(5));
-        CHECK(bst.contains(4));
-        CHECK(bst.contains(6));
-        CHECK(bst.contains(8));
+        CHECK_FALSE(bst.contains(NODE_HEAD_TEST_VAL));
+        CHECK(bst.contains(VALUE_FOUR));
+        CHECK(bst.contains(VALUE_SIX));
+        CHECK(bst.contains(NODE_HIGH_TEST_VAL));
     }
 
     SUBCASE("removing a missing key returns false and leaves count unchanged") {
@@ -917,14 +917,17 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
 
     SUBCASE("single insert gives height 1") {
         INFO("subcase: one node height");
-        test_insert_and_check(bst, expected, 5, val<std::string>(VALUE_ONE));
-        CHECK(bst.getHeight() == 1);
+        test_insert_and_check(bst, expected, NODE_HEAD_TEST_VAL, val<std::string>(VALUE_ONE));
+        CHECK(bst.getHeight() == VALUE_ONE);
     }
 
     SUBCASE("right-skewed chain (increasing order)") {
         INFO("subcase: right-skewed chain");
-        std::vector<int> ordered = {1, 2, 3};
-        for (int i = 0; i < ordered.size(); ++i)
+        std::vector<int> ordered = {VALUE_ONE, VALUE_TWO, VALUE_THREE};
+        int i;
+        int ordered_size = ordered.size();
+
+        for (i = 0; i < ordered_size; ++i)
             test_insert_and_check(bst, expected, ordered[i], val<std::string>(i + 1));
 
         // Each node added to the right increases height by 1
@@ -933,8 +936,11 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
 
     SUBCASE("left-skewed chain (decreasing order)") {
         INFO("subcase: left-skewed chain");
-        std::vector<int> ordered = {3, 2, 1};
-        for (int i = 0; i < ordered.size(); ++i)
+        std::vector<int> ordered = {VALUE_THREE, VALUE_TWO, VALUE_ONE};
+        int i;
+        int ordered_size = ordered.size();
+
+        for (i = 0; i < ordered_size; ++i)
             test_insert_and_check(bst, expected, ordered[i], val<std::string>(i + 1));
 
         // Each node added to the left increases height by 1
@@ -944,18 +950,21 @@ TEST_CASE("BST<int,string> getHeight() additional shapes") {
     SUBCASE("balanced 3-node tree (manual median order)") {
         INFO("subcase: balanced shape");
         // Insert median first, then left and right
-        std::vector<int> ordered = {2, 1, 3};
-        for (int i = 0; i < ordered.size(); ++i)
+        std::vector<int> ordered = {VALUE_TWO, VALUE_ONE, VALUE_THREE};
+        int i;
+        int ordered_size = ordered.size();
+
+        for (i = 0; i < ordered_size; ++i)
             test_insert_and_check(bst, expected, ordered[i], val<std::string>(i + 1));
 
         // Perfectly balanced 3-node tree has height = 2 (nodes-based)
-        CHECK(bst.getHeight() == 2);
+        CHECK(bst.getHeight() == VALUE_TWO);
     }
 
     SUBCASE("height returns to 0 after clear") {
         INFO("subcase: reset height after clear");
-        test_insert_and_check(bst, expected, 1, val<std::string>(VALUE_ONE));
-        test_insert_and_check(bst, expected, 2, val<std::string>(VALUE_TWO));
+        test_insert_and_check(bst, expected, VALUE_ONE, val<std::string>(VALUE_ONE));
+        test_insert_and_check(bst, expected, VALUE_TWO, val<std::string>(VALUE_TWO));
         CHECK(bst.getHeight() > 0);
 
         bst.clear();
@@ -1008,7 +1017,7 @@ TEST_CASE_TEMPLATE(
     SUBCASE("getNode does not modify out parameter on miss") {
         INFO("subcase: getNode preserves out");
         BinarySearchTree<Key,Value> bst;
-        Value out = val<Value>(VALUE_ONE);
+        auto out = val<Value>(VALUE_ONE);
         CHECK_FALSE(bst.getNode(missing_key<Key>(), out));
         CHECK(out == val<Value>(VALUE_ONE));
     }
@@ -1018,13 +1027,13 @@ TEST_CASE_TEMPLATE(
         BinarySearchTree<Key,Value> bst;
         std::vector<Key> keysVec = keys<Key>();
 
-        test_simple_insert(bst, keysVec[0], val<Value>(VALUE_ONE));
+        test_simple_insert(bst, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
         int before = bst.getCount();
 
         Value out;
-        CHECK(bst.contains(keysVec[0]));
+        CHECK(bst.contains(keysVec[KEY_ONE]));
         CHECK_FALSE(bst.contains(missing_key<Key>()));
-        CHECK(bst.getNode(keysVec[0], out));
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
         CHECK_FALSE(bst.getNode(missing_key<Key>(), out));
         CHECK(bst.getCount() == before);
     }
@@ -1033,7 +1042,7 @@ TEST_CASE_TEMPLATE(
         INFO("subcase: clear() can be called repeatedly");
         BinarySearchTree<Key,Value> bst;
         std::vector<Key> keysVec = keys<Key>();
-        test_simple_insert(bst, keysVec[0], val<Value>(VALUE_ONE));
+        test_simple_insert(bst, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
 
         bst.clear();
         CHECK(bst.getCount() == 0);
@@ -1046,13 +1055,13 @@ TEST_CASE_TEMPLATE(
         INFO("subcase: duplicate add overwrites");
         BinarySearchTree<Key,Value> bst;
         std::vector<Key> keysVec = keys<Key>();
-        test_simple_insert(bst, keysVec[0], val<Value>(VALUE_ONE));
-        test_simple_insert(bst, keysVec[0], val<Value>(VALUE_TWO));  // duplicate key
+        test_simple_insert(bst, keysVec[KEY_ONE], val<Value>(VALUE_ONE));
+        test_simple_insert(bst, keysVec[KEY_ONE], val<Value>(VALUE_TWO));  // duplicate key
 
         Value out;
-        CHECK(bst.getNode(keysVec[0], out));
+        CHECK(bst.getNode(keysVec[KEY_ONE], out));
         CHECK(out == val<Value>(VALUE_TWO));
-        CHECK(bst.getCount() == 1);
+        CHECK(bst.getCount() == VALUE_ONE);
     }
 
     SUBCASE("getRootData leaves outputs unchanged on empty tree") {
