@@ -957,3 +957,72 @@ TEST_CASE_TEMPLATE(
         CHECK(bst.getCount() == 0);
     }
 }
+
+TEST_CASE("BST<int,string> getHeight() additional shapes") {
+    BinarySearchTree<int, std::string> bst;
+    std::set<int> expected;
+    std::vector<int> keysVec = keys<int>();
+
+    INFO("BST<int,string> getHeight() tests");
+
+    auto insert = [&](int k, const std::string& v) {
+        bst.addNode(k, v);
+        expected.insert(k);
+        CHECK(bst.getCount() == expected.size());
+    };
+
+    SUBCASE("empty tree has height 0") {
+        INFO("subcase: empty height");
+        CHECK(bst.getHeight() == 0);
+    }
+
+    SUBCASE("single insert gives height 1") {
+        INFO("subcase: one node height");
+        insert(5, val<std::string>(VALUE_ONE));
+        CHECK(bst.getHeight() == 1);
+    }
+
+    SUBCASE("right-skewed chain (increasing order)") {
+        INFO("subcase: right-skewed chain");
+        std::vector<int> ordered = {1, 2, 3};
+        for (int i = 0; i < ordered.size(); ++i)
+            insert(ordered[i], val<std::string>(i + 1));
+
+        // Each node added to the right increases height by 1
+        CHECK(bst.getHeight() == bst.getCount());
+    }
+
+    SUBCASE("left-skewed chain (decreasing order)") {
+        INFO("subcase: left-skewed chain");
+        std::vector<int> ordered = {3, 2, 1};
+        for (int i = 0; i < ordered.size(); ++i)
+            insert(ordered[i], val<std::string>(i + 1));
+
+        // Each node added to the left increases height by 1
+        CHECK(bst.getHeight() == bst.getCount());
+    }
+
+    SUBCASE("balanced 3-node tree (manual median order)") {
+        INFO("subcase: balanced shape");
+        // Insert median first, then left and right
+        std::vector<int> ordered = {2, 1, 3};
+        for (int i = 0; i < ordered.size(); ++i)
+            insert(ordered[i], val<std::string>(i + 1));
+
+        // Perfectly balanced 3-node tree has height = 2 (nodes-based)
+        CHECK(bst.getHeight() == 2);
+    }
+
+    SUBCASE("height returns to 0 after clear") {
+        INFO("subcase: reset height after clear");
+        insert(1, val<std::string>(VALUE_ONE));
+        insert(2, val<std::string>(VALUE_TWO));
+        CHECK(bst.getHeight() > 0);
+
+        bst.clear();
+        expected.clear();
+
+        CHECK(bst.getHeight() == 0);
+        CHECK(bst.getCount() == 0);
+    }
+}
