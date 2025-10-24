@@ -6,7 +6,7 @@
 *           binarysearchtree.cpp/.h files
 ************************************************* */
 
-#include "test_suite_doctest.h"
+#include "tests.h"
 
 // VALUE_ONE Single-type test (int,string)
 TEST_CASE("BST<int,string> getCount tests") {
