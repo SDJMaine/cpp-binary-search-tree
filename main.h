@@ -13,5 +13,7 @@
 
 // Local
 #include "binarysearchtree.h"
+#include "doctest.h"
+#include "test_suite_doctest.h"
 
 #endif //MAIN_H

@@ -6,8 +6,6 @@
 *           binarysearchtree.cpp/.h files
 ************************************************* */
 
-#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
-
 #include "test_suite_doctest.h"
 
 // VALUE_ONE Single-type test (int,string)
