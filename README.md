@@ -1,18 +1,18 @@
 # Binary Search Tree (C++ Template)
 
-A generic, templated binary search tree implemented in C++17, paired with an
-extensive unit-test suite built on the [doctest](https://github.com/doctest/doctest)
+A generic, templated binary search tree implemented in C++17, paired with a
+unit-test suite built on the [doctest](https://github.com/doctest/doctest)
 framework.
 
 ## Overview
 
 This project implements a `BinarySearchTree<Key, Value>` class template that
-stores key/value pairs in a binary search tree ordered by key. It supports
+stores key/value pairs in an unbalanced binary search tree ordered by key. It supports
 insertion, lookup, removal, traversal, and several queries (size, height,
 emptiness, membership). The accompanying `main` program runs the full test
-suite and then prints a short scripted demo of the tree in action. The tree
-is generic and is exercised across multiple key/value type combinations
-(`int`, `char`, `float`, `std::string`).
+suite and then prints a short scripted demo of the tree in action. The class
+is written as a template and is tested across multiple key/value type
+combinations (`int`, `char`, `float`, `std::string`).
 
 ## Features
 
@@ -166,4 +166,4 @@ These are potential future directions, not currently implemented features:
 
 ## Status
 
-Complete academic project, repackaged for portfolio review.
+Complete and passing all included tests. Maintained as a portfolio-ready academic project.
