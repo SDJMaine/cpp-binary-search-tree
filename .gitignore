@@ -1,20 +1,45 @@
-# ignore everything
-*
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
 
+# IDE and editor metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
 
+# CMake and build output
+cmake-build-*/
+build/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+Testing/
 
-# add back files I wish to track
-!.gitignore
-!README.md
-!CMakeLists.txt
-!LICENSE-NOTICE.md
-!main.cpp
-!main.h
-!binarysearchtree.cpp
-!binarysearchtree.h
-!node.h
-!tests.cpp
-!doctest.h
-!tests.h
-!test_suite_helper_functions.cpp
-!test_suite_helper_functions.h
+# Compiled binaries and objects
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+a.out
+bst_demo
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Local environment files
+.env
+.env.local
+.env.*.local
