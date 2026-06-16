@@ -1,6 +1,5 @@
 /* *************************************************
 *  Name: Shayene Johnson
-*  Assignment: 5
 *  Purpose: Main program for testing a
 *           BST class implemented in
 *           binarysearchtree.cpp/.h files

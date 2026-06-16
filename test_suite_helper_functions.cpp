@@ -1,6 +1,5 @@
 /* *************************************************
 *  Name: Shayene Johnson
-*  Assignment: 5
 *  Purpose: Helper functions for
 *           the test suite of a binary search tree
 *           found in test_suite_doctest.cpp

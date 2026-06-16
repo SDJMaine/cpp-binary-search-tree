@@ -6,6 +6,8 @@
 # add back files I wish to track
 !.gitignore
 !README.md
+!CMakeLists.txt
+!LICENSE-NOTICE.md
 !main.cpp
 !main.h
 !binarysearchtree.cpp

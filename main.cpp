@@ -1,67 +1,65 @@
-/* *************************************************
-*  Name: Shayene Johnson
-*  Assignment: Assignment 5
-*  Purpose: Main program for testing a
-*           generic binary search tree template
-************************************************* */
-
 #define DOCTEST_CONFIG_IMPLEMENT
 #include "main.h"
 
 int main(int argc, char** argv) {
-    /* **********************************
-     * This function is the application driver.
-     *
-     * @param na : na
-     * @exception na : na
-     * @return (int) : application exit code
-     * **********************************/
+    doctest::Context context;
+    context.applyCommandLine(argc, argv);
 
-    std::cout << "App starting...\n";
-    std::cout << "Binary Search Tree Assignment Start" << std::endl;
+    std::cout << "Running Binary Search Tree tests...\n";
+    const int test_result = context.run();
 
-    doctest::Context ctx;
-    ctx.applyCommandLine(argc, argv);
-    int test_result = ctx.run();
+    if (context.shouldExit()) {
+        return test_result;
+    }
 
-    std::cout << std::endl;
-    std::cout << "Binary Search Tree Demo:" << std::endl;
+    if (test_result != 0) {
+        std::cout << "\nTests failed. Skipping demo.\n";
+        return test_result;
+    }
+
+    std::cout << "\nBinary Search Tree Demo\n";
+    std::cout << "-----------------------\n";
 
     BinarySearchTree<int, std::string> bst;
-    std::cout << "BST is empty: " << bst.isEmpty() << std::endl;
+    std::cout << "Tree is empty: " << std::boolalpha << bst.isEmpty() << '\n';
 
     bst.addNode(10, "Ten");
     bst.addNode(5, "Five");
     bst.addNode(15, "Fifteen");
-
-    std::cout << "BST is empty: " << bst.isEmpty() << std::endl;
+    std::cout << "Inserted keys: 10, 5, 15\n";
+    std::cout << "Tree is empty: " << bst.isEmpty() << '\n';
 
     std::string value;
     if (bst.getNode(5, value)) {
-        std::cout << "Found key 5 with value: " << value << std::endl;
+        std::cout << "Found key 5 with value: " << value << '\n';
     } else {
-        std::cout << "Key 5 not found." << std::endl;
+        std::cout << "Key 5 not found.\n";
     }
 
-    std::cout << "BST contains key 15: " << bst.contains(15) << std::endl;
+    std::cout << "Contains key 15: " << bst.contains(15) << '\n';
 
+    std::cout << "\nInitial tree:\n";
     bst.displayTree();
+
+    std::cout << "\nRemoving root key 10...\n";
     bst.removeNode(10);
 
+    std::cout << "\nTree after removal:\n";
     bst.displayTree();
 
     if (bst.getNode(10, value)) {
-        std::cout << "Found key 10 with value: " << value << std::endl;
+        std::cout << "Found key 10 with value: " << value << '\n';
     } else {
-        std::cout << "Key 10 not found." << std::endl;
+        std::cout << "Key 10 not found.\n";
     }
 
-    std::cout << "BST contains key 10: " << bst.contains(10) << std::endl;
+    std::cout << "Contains key 10: " << bst.contains(10) << '\n';
 
+    std::cout << "\nClearing tree...\n";
     bst.clear();
-    bst.displayTree();
+    std::cout << "Tree is empty: " << bst.isEmpty() << '\n';
 
-    std::cout << "Binary Search Tree Assignment Done" << std::endl;
+    std::cout << "\nBinary Search Tree Demo Complete\n";
 
-    return 0;
+    return test_result;
 }

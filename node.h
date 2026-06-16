@@ -1,6 +1,5 @@
 /* *************************************************
 *  Name: Shayene Johnson
-*  Assignment: Assignment 5
 *  Purpose: Declaration for Node Struct
 ************************************************* */
 

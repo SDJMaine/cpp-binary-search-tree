@@ -1,12 +1,11 @@
 /* *************************************************
 *  Name: Shayene Johnson
-*  Assignment: Assignment 5
 *  Purpose: Declaration file for
 *           doctest_test_suite_helper_functions.cpp
 ************************************************* */
 
-#ifndef A5_TEST_SUITE_HELPER_FUNCTIONS_H
-#define A5_TEST_SUITE_HELPER_FUNCTIONS_H
+#ifndef BST_TEST_SUITE_HELPER_FUNCTIONS_H
+#define BST_TEST_SUITE_HELPER_FUNCTIONS_H
 
 // Standard
 #include <string>
@@ -39,4 +38,4 @@ void test_insert_expect_count_and_contains(BinarySearchTree<Key, Value>&, std::s
 template <typename Key, typename Value>
 void test_simple_insert(BinarySearchTree<Key, Value>&, const Key&, const Value&);
 
-#endif //A5_TEST_SUITE_HELPER_FUNCTIONS_H
+#endif //BST_TEST_SUITE_HELPER_FUNCTIONS_H

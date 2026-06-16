@@ -1,12 +1,11 @@
 /* *************************************************
 *  Name: Shayene Johnson
-*  Assignment: Assignment 5
 *  Purpose: Declaration file for
 *           doctest_test_helpers.cpp
 ************************************************* */
 
-#ifndef A5_DOCTEST_TEST_HELPERS_H
-#define A5_DOCTEST_TEST_HELPERS_H
+#ifndef BST_TESTS_H
+#define BST_TESTS_H
 
 #define VALUE_ONE 1
 #define VALUE_TWO 2
@@ -51,4 +50,4 @@
 
 
 
-#endif //A5_DOCTEST_TEST_HELPERS_H
+#endif //BST_TESTS_H
